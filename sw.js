@@ -1,5 +1,5 @@
 // 인터넷이 되면 새 파일을 받고, 안 되면 저장해 둔 파일로 연다
-const NAME = 'hanja-app-2', FILES = ['./', 'data.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'voice-f2.json',
+const NAME = 'hanja-app-3', FILES = ['./', 'data.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'voice-f2.json',
   'games/index.html', 'games/engine.js', 'games/board.js', 'games/view3d.js', 'games/learn.js', 'games/app.js'], VOICE = 'voice-f2.mp3', VBOX = 'hanja-voice-f2';
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hanja-app-') && k !== NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));
