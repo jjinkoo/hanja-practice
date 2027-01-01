@@ -1,7 +1,7 @@
 {
   "name": "한자 급수 연습장",
   "short_name": "한자 연습장",
-  "description": "한국어문회와 대한검정회 한자시험 연습",
+  "description": "한국어문회 한자 급수 시험 연습",
   "lang": "ko",
   "id": "./",
   "start_url": "./",
