@@ -74,7 +74,11 @@ a.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;bo
 .whys{margin:10px 0 4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;line-height:1.6}.whys dt{font-weight:800;white-space:nowrap}.whys dd{margin:0}.whys .hj{font-size:1.15em}.rev .whys,.rev details{flex:1 1 100%}.rev summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.term{text-decoration:underline dotted 2px;text-underline-offset:5px;text-decoration-color:#7f8cd0;cursor:help;border-radius:3px}button .term{cursor:inherit}#tip{position:fixed;z-index:50;display:flex;gap:14px;align-items:center;width:max-content;max-width:min(340px,calc(100vw - 20px));padding:14px 16px;background:#fff;color:#151a33;border:2px solid #2238a6;border-radius:12px;box-shadow:0 8px 28px #0005;font-size:17px;line-height:1.55;pointer-events:none}#tip[hidden]{display:none}#tip p{margin:2px 0 0}#tip b{font-size:19px;color:#2238a6}#tip svg{flex:none;fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;background:#f5f6fc;border-radius:8px}.app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;margin-top:28px;padding:18px 22px;border:2px solid var(--line);border-radius:14px}.app h3,.app p{margin:0}.app .guide{grid-column:1/-1;margin:4px 0 0}@media(max-width:600px){.app{grid-template-columns:minmax(0,1fr)}.app .btn{justify-content:center}}.ear{display:inline-flex;align-items:center;gap:8px;margin-top:10px}.row .ear{margin-top:0}.fb,.eg{scroll-margin:12px 0 96px}.eg{margin-top:18px;padding:16px 18px;border:2px solid var(--line);border-radius:12px}.eg p{margin:8px 0 0}.eg .line{font-size:22px;line-height:1.7}.eg .seen{font-weight:700}
 .pair2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch;margin-bottom:10px}.pair2 .step{margin:0}.keep .rev{align-items:center}.keep .rev>span:first-child{flex:1 1 200px}
 h1 a{color:inherit;text-decoration:none}.cnav{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:470px;margin:16px auto 0}.cnav button{min-height:56px;font-size:19px}@media(max-width:760px){.cnav{max-width:none}}
-.first nav,.first #lv,.first #org,.focus #org{display:none}.first header{padding-bottom:14px}.focus h1 a{pointer-events:none}
+.first nav,.first #lv,.first #org,.focus #org{display:none}.first header{padding-bottom:14px}header{cursor:pointer}h1 a{display:inline-flex;align-items:center;gap:8px;min-height:44px}h1 svg{flex:none}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:12px;background:#151a33;color:#fff;border:2px solid #fff;font-weight:700;text-align:center}#toast[hidden]{display:none}
+.note{max-width:820px;margin:auto}.nt{border-top:2px solid var(--line);padding:16px 0;break-inside:avoid}.nt h3{margin:0 0 4px}.nt h3 small{color:var(--sub);font-weight:600;margin-left:8px;font-size:15px}.nt p{margin:0 0 6px}.nt .ns{font-size:20px;line-height:1.5;margin:4px 0 8px}.nt .big{font-size:52px;line-height:1.2}.nt .mid{font-size:34px}.nt .ns svg{width:130px;height:117px;background:#fff;border:1px solid var(--line)}.nt .no4{display:flex;flex-wrap:wrap;gap:4px 22px}.nt .no4 .hj{font-size:1.25em}
+.wr{break-inside:avoid;margin:0 0 14px}.wr>div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:600px;background:var(--paper);color:#151a33;border:1px solid #d98a8a}.wr span{aspect-ratio:1;display:grid;place-items:center;border:1px solid #e9a0a0;font-size:clamp(26px,7vw,48px);line-height:1}.wr .tr{color:#b9bfd2}
+@media print{@page{size:A4;margin:14mm}:root{color-scheme:light!important}body{font-size:10pt;line-height:1.4;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}header,footer,#tip,#toast,.noprint{display:none!important}main{padding:0;min-height:0;max-width:none}.note{max-width:none}.note h2{font-size:20pt}.nt{padding:5pt 0;border-top-width:1px}.nt h3{font-size:12pt;margin:0}.nt h3 small{font-size:9pt}.nt p{margin:0 0 2pt}.nt .ns{font-size:12pt;margin:0 0 2pt}.nt .ns svg{width:80px;height:72px}.nt .big{font-size:24pt;line-height:1.15}.nt .mid{font-size:18pt;line-height:1.2}.term{text-decoration:none}.whys{margin:2pt 0 0;gap:1pt 10pt;line-height:1.4}.again{break-before:page}.wrs{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}.wr{margin-bottom:7pt}.wr>div{max-width:none;grid-template-columns:repeat(6,minmax(0,1fr))}.wr span{font-size:25pt}.wr span:nth-child(n+7){display:none}}
 .cheer{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;margin-bottom:40px}.cheer h2{font-size:clamp(30px,4.4vw,44px)}.cheer p{font-size:20px;margin:0}.cheer .from{text-align:right;font-weight:800;margin-top:10px}
 .gold{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid #d92c2c;background:var(--paper);color:#151a33}.gold span{display:grid;place-items:center;aspect-ratio:1;font:700 clamp(60px,13vw,150px)/1 "Noto Serif KR",serif;border:1px solid #e9a0a0}
 .orgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.orgs button{text-align:left;padding:22px 24px;display:flex;flex-direction:column;gap:6px;font-weight:400;font-size:17px;line-height:1.45}.orgs b{font-size:28px;line-height:1.2}.orgs .lvl{color:var(--sub)}.orgs strong{color:var(--ink);margin-right:4px}.orgs em{font-style:normal;font-weight:800;font-size:19px;background:var(--yel);color:#151a33;border-radius:10px;padding:12px 16px;margin-top:10px;text-align:center}
@@ -84,12 +88,12 @@ canvas,button{user-select:none;-webkit-user-select:none}
 @media(max-width:430px){.long{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><div class="in">
-<div class="row sp"><h1><a href="#first">한자 급수 연습장</a></h1><div class="row"><div class="seg" id="org" role="group" aria-label="시험 기관"></div><div class="seg" id="who" role="group" aria-label="공부하는 사람"></div><div class="seg" id="lv" role="group" aria-label="급수"></div></div></div>
+<div class="row sp"><h1><a href="#first" title="첫 화면으로"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M6 10v9.5h4.5V14h3v5.5H18V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>한자 급수 연습장</a></h1><div class="row"><div class="seg" id="org" role="group" aria-label="시험 기관"></div><div class="seg" id="who" role="group" aria-label="공부하는 사람"></div><div class="seg" id="lv" role="group" aria-label="급수"></div></div></div>
 
 <nav id="nav" aria-label="메뉴"></nav></div></header>
 <main class="in" id="view"><p>한자를 불러오는 중입니다.</p></main>
 <footer><div class="in">모의시험과 연습 문제는 배정한자로 새로 만든 문제이며 실제 기출문제가 아닙니다. 두 기관과 관계없는 개인 학습용 사이트입니다. 기록은 지금 쓰는 기기의 브라우저에만 저장됩니다.</div></footer>
-<div id="tip" role="tooltip" hidden></div>
+<div id="tip" role="tooltip" hidden></div><div id="toast" role="status" hidden></div>
 <script src="data.js"></script>
 <script>
 {
@@ -215,7 +219,7 @@ const isRight = (q, v) => q.w ? v === 'O' : typeof v === 'number' ? v === q.a : 
 const TABS = [['first', '처음'], ['home', '시작'], ['drill', '연습'], ['cards', '카드'], ['jokbo', '족보'], ['past', '기출'], ['mock', '모의시험'], ['wrong', '오답'], ['info', '시험 안내']];
 let here = location.hash.slice(1);
 const tab = () => TABS.some(t => t[0] === here) ? here : 'first';
-let card = { list: [], i: 0, open: false, f: 'new' }, drill = null, jf = { hide: false, s: '', part: 'han' }, dtype = 'hun', dnum = 10, confirmEnd = false, result = null;
+let card = { list: [], i: 0, open: false, f: 'new' }, drill = null, jf = { hide: false, s: '', part: 'han' }, dtype = 'hun', dnum = 10, confirmEnd = false, result = null, note = null;
 const press = (v, on, label, attr) => `<button ${attr}="${v}" aria-pressed="${on}">${label}</button>`;
 function head() {
   const p = P();
@@ -226,7 +230,7 @@ function head() {
   $('#lv').innerHTML = [7, 6, 8].map(l => press(l, l === +p.lv, l + '급', 'data-lv')).join('');
   $('#nav').innerHTML = TABS.filter(t => t[0] !== 'info' && t[0] !== 'first').map(([k, n]) => `<a href="#${k}" ${k === tab() ? 'aria-current="page"' : ''}>${n}${k === 'wrong' && Object.keys(wrong()).length ? ' ' + Object.keys(wrong()).length : ''}</a>`).join('');
 }
-function draw() { const r = P().run; S.p.forEach(p => { if (p.run && !(p.run === r && tab() === 'mock')) hold(p.run); }); if (r && !r.paused && tab() === 'mock') { P().ex = r.ex; P().lv = r.lv; } head(); ({ first: vFirst, home: vHome, cards: vCards, jokbo: vJokbo, drill: vDrill, mock: vMock, past: vPast, wrong: vWrong, info: vInfo })[tab()](); }
+function draw() { const r = P().run; S.p.forEach(p => { if (p.run && !(p.run === r && tab() === 'mock')) hold(p.run); }); if (r && !r.paused && tab() === 'mock') { P().ex = r.ex; P().lv = r.lv; } head(); ({ first: vFirst, home: vHome, cards: vCards, jokbo: vJokbo, drill: vDrill, mock: vMock, past: vPast, wrong: vWrong, info: vInfo })[tab()](); track(); }
 const total = k => k.info.mix.reduce((a, b) => a + b[1], 0);
 
 // ---------- 카드
@@ -497,11 +501,12 @@ function vWrong() {
 // ---------- 모의시험
 function vMock() {
   const p = P(), k = K();
+  if (noteOn()) return vNote();
   if (result && result.who === S.who && result.ex === p.ex && +result.lv === +p.lv) return vResult();
   if (p.run) return p.run.paused ? vPaused() : vRun();
   const h = p.hist.filter(x => x.ex === p.ex && +x.lv === +p.lv).slice(-8).reverse(), n = total(k);
   view.innerHTML = `<h2>${EXAMS[k.ex].name} ${k.lv}급 모의시험</h2><div class="facts"><div><b>${n}문항</b><span>출제 문항</span></div><div><b>${k.info.min}분</b><span>시험 시간</span></div><div><b>${k.info.cut}문항</b><span>이상 맞히면 합격</span></div></div>${k.ex === 'eo' ? typeSw() + '<p class="mute">어문회 시험은 답을 직접 쓰는 시험입니다. 익숙해지면 직접 쓰기로 풀어 보세요.</p>' : ''}<h3>이렇게 풀어요</h3><ol class="guide"><li>문제마다 <b>푸는 법</b>이 적혀 있어요. 읽고 답을 고르거나 씁니다.</li><li>모르는 문제는 <b>건너뛰기</b>를 누르고, 나중에 <b>답안지</b>에서 번호를 눌러 돌아옵니다.</li><li>다 풀면 답안지에서 <b>답안 내고 채점하기</b>를 누릅니다.</li><li>쉬고 싶으면 <b>저장하고 나가기</b>를 누르세요. 답과 남은 시간이 저장됩니다.</li></ol><h3>보기를 고른 뒤</h3><div class="chips">${press(1, p.auto !== false, '저절로 다음 문제로', 'data-auto')}${press(0, p.auto === false, '내가 눌러서 넘기기', 'data-auto')}</div><p><button class="go big2" data-start="mock">시험 시작</button></p>
-  <div class="two" style="margin-top:36px"><div><h3>문항 구성</h3>${bars(k)}</div><div><h3>${esc(p.name)}의 시험 기록</h3>${h.length ? h.map(x => `<div class="type"><span>${esc(x.d)}</span><div class="bar"><i style="width:${x.s / x.n * 100}%"></i></div><b class="${x.s >= x.cut ? '' : 'x'}">${x.s}/${x.n}</b></div>`).join('') : '<p>아직 기록이 없습니다. 시험을 마치면 점수가 여기에 쌓입니다.</p>'}</div></div>`;
+  <div class="two" style="margin-top:36px"><div><h3>문항 구성</h3>${bars(k)}</div><div><h3>${esc(p.name)}의 시험 기록</h3>${h.length ? h.map(x => `<div class="type"><span>${esc(x.d)}</span><div class="bar"><i style="width:${x.s / x.n * 100}%"></i></div><b class="${x.s >= x.cut ? '' : 'x'}">${x.s}/${x.n}</b></div>`).join('') : '<p>아직 기록이 없습니다. 시험을 마치면 점수가 여기에 쌓입니다.</p>'}${noteList()}</div></div>`;
 }
 const bars = k => { const m = Math.max(...k.info.show.map(x => x[1])); return k.info.show.map(([n, c]) => `<div class="type"><span>${n}</span><div class="bar"><i style="width:${c / m * 100}%"></i></div><b>${c}</b></div>`).join(''); };
 const answered = v => v !== null && v !== undefined && v !== '';
@@ -631,13 +636,34 @@ function submit() {
   result = { who: S.who, ex: r.ex, lv: r.lv, d, cut: pack(r.ex, r.lv).info.cut, rows: r.q.map((q, i) => ({ q, v: r.v[i], ok: q.w ? (answered(r.v[i]) ? null : false) : isRight(q, r.v[i]) })) };
   p.run = null; result.rows.forEach(x => { if (x.ok === false) addWrong(x.q, x.v); }); finish(); draw(); scrollTo(0, 0);
 }
-function finish() { const r = result; if (r.saved || r.rows.some(x => x.ok === null)) { save(); return; } r.saved = true; r.rows.forEach(x => count(x.q, x.ok)); S.p[r.who].hist.push({ ex: r.ex, lv: r.lv, d: r.d, s: r.rows.filter(x => x.ok).length, n: r.rows.length, cut: r.cut }); save(); }
+function finish() { const r = result; if (r.saved || r.rows.some(x => x.ok === null)) { save(); return; } r.saved = true; r.rows.forEach(x => count(x.q, x.ok)); S.p[r.who].hist.push({ ex: r.ex, lv: r.lv, d: r.d, s: r.rows.filter(x => x.ok).length, n: r.rows.length, cut: r.cut }); makeNote(r); save(); }
+// 오답노트: 최근 시험 다섯 번까지 저장한다
+function makeNote(r) {
+  const p = S.p[r.who], rows = r.rows.map((x, i) => ({ i: i + 1, q: x.q, a: ansText(x.q, x.v), no: !answered(x.v), ok: x.ok })).filter(x => !x.ok).map(({ ok, ...x }) => x); if (!rows.length) return;
+  r.note = { who: r.who, ex: r.ex, lv: r.lv, d: `${new Date().getFullYear()}년 ${r.d}`, s: r.rows.length - rows.length, n: r.rows.length, cut: r.cut, rows };
+  p.notes = [r.note, ...(p.notes || [])].slice(0, 5);
+}
+const noteOn = () => note && note.who === S.who && note.ex === P().ex && +note.lv === +P().lv;
+const noteList = () => { const l = (P().notes || []).map((x, i) => [x, i]).filter(([x]) => x.ex === P().ex && +x.lv === +P().lv); return l.length ? `<h3 style="margin-top:26px">오답노트</h3>${l.map(([x, i]) => `<div class="rev"><span><b>${x.d}</b><br><span class="mute">${x.s}/${x.n}, 틀린 문제 ${x.rows.length}개</span></span><button data-note="${i}">보고 출력하기</button></div>`).join('')}` : ''; };
+function vNote() {
+  const t = note, C = allChar(t.ex), han = [...new Set(t.rows.flatMap(x => [...idOf(x.q)].filter(c => C[c])))];
+  const show = (q, s) => q.hjo ? hj(s) : esc(s);
+  const bar = `<div class="row noprint" style="margin:0 0 22px"><button class="go" data-print>출력하기</button><button data-noteback>돌아가기</button></div><p class="ask2 noprint" data-printmsg hidden></p>`;
+  view.innerHTML = `<div class="note"><h2>${esc(P().name)}의 오답노트</h2><p>${t.d}, ${EXAMS[t.ex].name} ${t.lv}급 모의시험. ${t.n}문항 중 ${t.s}문항 맞음, 틀린 문제 ${t.rows.length}개 (합격 기준 ${t.cut}문항)</p>${bar}
+  ${t.rows.map(x => { const q = x.q; return `<div class="nt"><h3>${x.i}번<small>${NAMES[q.t]}</small></h3><p>${q.ask}</p><div class="ns">${q.stem}</div>${q.o ? `<p class="no4">${q.o.map((o, i) => `<span>${CIRC[i]} ${show(q, o)}</span>`).join('')}</p>` : ''}${explain(q, x.a)}</div>`; }).join('')}
+  ${han.length ? `<div class="again" style="margin-top:30px"><h2>다시 써 보기</h2><p>흐린 글자를 따라 쓴 다음, 빈칸에 혼자 써 보세요.</p><div class="wrs">${han.map(c => `<div class="wr"><b>${C[c].h[0]}</b> ${C[c].n}획<div>${hj(c)}${hj(c, 'tr')}${hj(c, 'tr')}${'<span></span>'.repeat(5)}</div></div>`).join('')}</div></div>` : ''}</div>`;
+}
+function printNote() {
+  let ok = false; const on = () => { ok = true; }; addEventListener('beforeprint', on, { once: true });
+  try { window.print(); } catch (e) {}
+  setTimeout(() => { removeEventListener('beforeprint', on); const m = $('[data-printmsg]'); if (ok || !m) return; m.hidden = false; m.innerHTML = '이 화면에서는 출력 창을 열 수 없습니다. Chrome이나 Safari에서 <b>jjinkoo.github.io/hanja-practice</b>를 열고 시험을 본 뒤 출력해 주세요.'; }, 1500);
+}
 function vResult() {
   const r = result, s = r.rows.filter(x => x.ok).length, n = r.rows.length, wait = r.rows.filter(x => x.ok === null).length, by = {};
   r.rows.forEach(x => { const b = by[x.q.t] ||= [0, 0]; b[1]++; if (x.ok) b[0]++; });
   const said = x => !answered(x.v) ? '안 씀' : typeof x.v === 'number' ? (x.q.hjo ? hj(x.q.o[x.v]) : x.q.o[x.v]) : esc(x.v);
   const wr = r.rows.map((x, i) => [x, i]);
-  view.innerHTML = `${wait ? `<section><h2>쓴 한자를 채점해 주세요</h2><p>남은 쓰기 문제 ${wait}개를 정답과 견주어 보면 점수가 나옵니다.</p>${wr.filter(([x]) => x.ok === null).map(([x, i]) => `<div class="rev"><b>${i + 1}번</b><img src="${x.v}" alt="내가 쓴 글씨"><span>${x.q.why}</span><button data-grade="${i},1">맞음</button><button data-grade="${i},0">틀림</button></div>`).join('')}</section>` : `<section class="two"><div><h2>${s >= r.cut ? '합격 점수입니다' : `합격까지 ${r.cut - s}문항 남았습니다`}</h2><div class="score">${s}<span style="font-size:.4em">/${n}</span></div><p>${EXAMS[r.ex].name} ${r.lv}급 합격 기준은 ${r.cut}문항입니다.</p><div class="row"><button class="go" data-again>새 시험 보기</button>${s < n ? '<a href="#wrong">오답 연습하기</a>' : ''}</div></div><div><h3>유형별로 맞힌 문제</h3>${Object.entries(by).map(([t, b]) => `<div class="type"><span>${NAMES[t]}</span><div class="bar"><i style="width:${b[0] / b[1] * 100}%"></i></div><b>${b[0]}/${b[1]}</b></div>`).join('')}</div></section>`}
+  view.innerHTML = `${wait ? `<section><h2>쓴 한자를 채점해 주세요</h2><p>남은 쓰기 문제 ${wait}개를 정답과 견주어 보면 점수가 나옵니다.</p>${wr.filter(([x]) => x.ok === null).map(([x, i]) => `<div class="rev"><b>${i + 1}번</b><img src="${x.v}" alt="내가 쓴 글씨"><span>${x.q.why}</span><button data-grade="${i},1">맞음</button><button data-grade="${i},0">틀림</button></div>`).join('')}</section>` : `<section class="two"><div><h2>${s >= r.cut ? '합격 점수입니다' : `합격까지 ${r.cut - s}문항 남았습니다`}</h2><div class="score">${s}<span style="font-size:.4em">/${n}</span></div><p>${EXAMS[r.ex].name} ${r.lv}급 합격 기준은 ${r.cut}문항입니다.</p><div class="row">${r.note ? `<button class="go" data-note="${P().notes.indexOf(r.note)}">오답노트 보고 출력하기</button>` : ''}<button ${r.note ? '' : 'class="go"'} data-again>새 시험 보기</button>${s < n ? '<a href="#wrong">오답 연습하기</a>' : ''}</div></div><div><h3>유형별로 맞힌 문제</h3>${Object.entries(by).map(([t, b]) => `<div class="type"><span>${NAMES[t]}</span><div class="bar"><i style="width:${b[0] / b[1] * 100}%"></i></div><b>${b[0]}/${b[1]}</b></div>`).join('')}</div></section>`}
   <section><h3>틀린 문제</h3>${wr.filter(([x]) => x.ok === false).map(([x, i]) => `<div class="rev"><b>${i + 1}번</b><span>${x.q.why}</span><span class="x">내 답: ${x.q.w ? answered(x.v) ? '쓰기 틀림' : '안 씀' : said(x)}</span>${explain(x.q, ansText(x.q, x.v))}</div>`).join('') || '<p>틀린 문제가 없습니다.</p>'}</section>`;
 }
 
@@ -738,20 +764,47 @@ const acts = {
   omrsave: () => { const p = P(), m = p.omr, n = m.v.length, t = new Date(); p.hist.push({ ex: m.ex, lv: m.lv, no: m.no, d: `${t.getMonth() + 1}월 ${t.getDate()}일 기출`, s: n - m.bad.length, n, cut: K().info.cut }); p.omr = null; },
   next: () => { Object.assign(drill, { i: drill.i + 1, shown: false, v: undefined, right: undefined, ink: null }); keep(); },
   snd: v => { P().snd = v === '1'; if (v === '0' && canSay) speechSynthesis.cancel(); }, forget: v => { delete saved()[v]; }, pause: () => { hold(P().run); },
-  end: () => { confirmEnd = true; }, back: () => { confirmEnd = false; }, drop: () => { P().run = null; confirmEnd = false; }, again: () => { result = null; },
+  end: () => { confirmEnd = true; }, back: () => { confirmEnd = false; }, drop: () => { P().run = null; confirmEnd = false; }, again: () => { result = null; }, note: v => { note = P().notes[v] || null; }, noteback: () => { note = null; },
   go: v => { const r = P().run; if (r.i + +v >= r.q.length) confirmEnd = true; else r.i = Math.max(0, r.i + +v); }, jump: v => { P().run.i = +v; confirmEnd = false; }, auto: v => { P().auto = v === '1'; },
   grade: v => { const [i, ok] = v.split(',').map(Number); result.rows[i].ok = !!ok; if (!ok) addWrong(result.rows[i].q); finish(); } };
 function move(n) { acts.go(n); save(); draw(); scrollTo(0, 0); }
-const goTab = h => { here = h; try { location.hash = h; } catch (e) {} };
-const nav = h => { confirmEnd = false; drill = null; ask = null; if (canSay) speechSynthesis.cancel(); goTab(h); draw(); scrollTo(0, 0); };
+const goTab = h => { here = h; };
+// ---------- 뒤로가기: 화면이 바뀔 때마다 기록을 남겨 한 화면씩 돌아간다
+let popping = false, toastT = 0;
+function scr() {
+  const t = tab(), r = P().run, k = K();
+  if (t === 'mock') return noteOn() ? 'mock:note' : result && result.who === S.who && result.ex === P().ex && +result.lv === +P().lv ? 'mock:res' : r && !r.paused ? confirmEnd ? 'mock:end' : 'mock:run' : 'mock';
+  if (t === 'past') return P().omr?.check && P().omr.ex === k.ex && P().omr.lv === +k.lv ? 'past:chk' : 'past';
+  if (t === 'drill' || t === 'wrong') return ask && saved()[ask] ? t + ':ask' : drill && (drill.src === 'wrong') === (t === 'wrong') && drill.key === k.ex + k.lv + S.who ? t + ':q' : t;
+  return t;
+}
+function track() {
+  try { const s = scr(); if (popping) history.replaceState({ s }, '', '#' + tab()); else if (history.state?.s !== s) history.pushState({ s }, '', '#' + tab()); } catch (e) {}
+}
+function toast(s) { const b = $('#toast'); b.textContent = s; b.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { b.hidden = true; if (history.state?.s === 'base') track(); }, 2500); }
+addEventListener('popstate', e => {
+  const was = scr(), s = e.state?.s; if (canSay) speechSynthesis.cancel();
+  if (s === 'base' && was === 'first') return toast('한 번 더 누르면 연습장이 닫힙니다');
+  const [h, x] = s === 'base' ? ['first'] : (s || location.hash.slice(1)).split(':');
+  if (!(was === 'mock:end' && x === 'run')) hold(P().run);
+  if (was === 'mock:res' && h === 'mock') result = null;
+  if (was === 'past:chk' && h === 'past') P().omr.check = false;
+  confirmEnd = false; drill = null; ask = null; note = null; here = h; save();
+  popping = s !== 'base'; draw(); popping = false; scrollTo(0, 0);
+  // 바뀐 것이 없으면 한 번 더 돌아가, 눌러도 그대로인 일이 없게 한다
+  if (s && s !== 'base' && scr() === was) history.back();
+});
+const nav = h => { confirmEnd = false; drill = null; ask = null; note = null; if (canSay) speechSynthesis.cancel(); goTab(h); draw(); scrollTo(0, 0); };
 function leave() { if (P().run && !P().run.paused && tab() === 'mock') confirmEnd = true; }
 document.addEventListener('click', e => {
+  if (e.target.closest('header') && !e.target.closest('button, a, nav, .seg')) return nav('first');
   const link = e.target.closest('a[href^="#"]'); if (link) { e.preventDefault(); return nav(link.getAttribute('href').slice(1)); }
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if ('start' in d) return start(d.start);
   if ('weak' in d) { dtype = d.weak; dnum = 10; return start('drill'); }
   if ('ptype' in d || 'taste' in d) { if (d.ptype) { dtype = d.ptype; dnum = 10; } start(d.ptype ? 'drill' : 'taste', { from: 'past' }); return; }
   if ('install' in d) return install();
+  if ('print' in d) return printNote();
   if ('say' in d) return say(d.say);
   if ('cont' in d) return reopen(d.cont); if ('anew' in d) return reopen(d.anew, true);
   if ('fresh' in d) { const x = saved()[ask]; if (x.unit) { pickUnit(K()); jfU.id = x.unit; } if (x.type) { dtype = x.type; if ([10, 20, 30].includes(x.q.length)) dnum = x.q.length; } return start(x.src, { fresh: true, from: x.from }); }
@@ -766,7 +819,7 @@ document.addEventListener('click', e => {
   if ('check' in d) return check();
   if ('show' in d) { drill.ink = padInk; drill.shown = true; return runDrill(); }
   if ('self' in d) return settle(d.self === '1');
-  for (const k in d) if (acts[k]) { acts[k](d[k]); save(); draw(); if (['go', 'jump', 'end', 'next', 'unit', 'nextunit', 'quit', 'pause', 'drop', 'paper', 'omrcheck', 'omrback', 'omrdrop', 'omrsave'].includes(k)) scrollTo(0, 0); else if (!['mark', 'grade'].includes(k)) { const at = Object.keys(d)[0], n = document.querySelector(`[data-${at}="${d[at]}"]`); n?.focus({ preventScroll: true }); } return; }
+  for (const k in d) if (acts[k]) { acts[k](d[k]); save(); draw(); if (['go', 'jump', 'end', 'next', 'unit', 'nextunit', 'quit', 'pause', 'drop', 'paper', 'omrcheck', 'omrback', 'omrdrop', 'omrsave', 'note', 'noteback', 'again'].includes(k)) scrollTo(0, 0); else if (!['mark', 'grade'].includes(k)) { const at = Object.keys(d)[0], n = document.querySelector(`[data-${at}="${d[at]}"]`); n?.focus({ preventScroll: true }); } return; }
 });
 function check() { const t = $('#typed'); if (!t || !t.value.trim()) { t?.focus(); return; } drill.v = t.value; settle(isRight(drill.q[drill.i], t.value)); }
 document.addEventListener('input', e => {
@@ -782,13 +835,13 @@ document.addEventListener('keydown', e => {
   if (tab() === 'cards' && /^Arrow(Left|Right)$/.test(e.key)) { document.querySelector(`[data-card="${e.key === 'ArrowRight' ? 1 : -1}"]`)?.click(); return; }
   if (/^[1-4]$/.test(e.key) && e.target.tagName !== 'INPUT') document.querySelectorAll('.opts button')[e.key - 1]?.click();
 });
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== here) nav(h); });
 let ticks = 0;
 addEventListener('pagehide', () => { const r = P().run; if (r && !r.paused) { r.rem = rest(r); save(); } });
 setInterval(() => { const r = P().run; if (!r || r.paused || tab() !== 'mock') return; r.rem = rest(r); if (++ticks % 10 === 0) save(); if (Date.now() >= r.end) return submit(); const t = $('#time'); if (t) { t.textContent = left(r); t.className = r.end - Date.now() < 300000 ? 'x' : ''; } }, 500);
 // 다시 열면 풀던 시험은 멈춘 상태로 시작한다
 S.p.forEach(p => { const r = p.run; if (r) { if (r.rem === undefined) r.rem = Math.max(rest(r), 300000); r.paused = true; } });
 window.hanjaTest = { explain, shifts, allChar, pack, makeList, words, idioms, EXAMS, pool, build, NAMES, snd, units, unitQuiz };
-draw();
+try { popping = !!history.state?.s && history.state.s !== 'base'; if (!popping) history.replaceState({ s: 'base' }, ''); } catch (e) {}
+draw(); popping = false;
 }
 </script></body></html>
