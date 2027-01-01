@@ -66,13 +66,18 @@ footer{background:var(--band);color:#fff;padding-block:22px;font-size:15px}foote
 .ends{display:grid;gap:10px;margin-top:24px}.ends button,.big2{min-height:60px;font-size:20px}.big2{padding-inline:44px}.guide{padding-left:1.4em;margin:0 0 20px}.guide li{margin:6px 0}
 @media(max-width:600px){.stem .big{font-size:78px}.stem{min-height:70px;margin:8px 0 14px}}
 .opts button:disabled{opacity:.7}.opts .right:disabled,.opts .bad:disabled{opacity:1}.nums .did{background:var(--blue);color:var(--bg)}.nums .cur{outline:3px solid #ff7a1a;border-color:transparent}.ends{margin:16px 0 4px}
-@media(max-width:760px){.home>div:first-child{order:2}}
+h1 a{color:inherit;text-decoration:none}#org{color:#fff;font-size:16px;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-underline-offset:4px}#org span{font-weight:800}
+.first nav,.first #lv,.first #org,.focus #org{display:none}.first header{padding-bottom:14px}.focus h1 a{pointer-events:none}
+.cheer{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;margin-bottom:40px}.cheer h2{font-size:clamp(30px,4.4vw,44px)}.cheer p{font-size:20px;margin:0}.cheer .from{text-align:right;font-weight:800;margin-top:10px}
+.gold{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid #d92c2c;background:var(--paper);color:#151a33}.gold span{display:grid;place-items:center;aspect-ratio:1;font:700 clamp(60px,13vw,150px)/1 "Noto Serif KR",serif;border:1px solid #e9a0a0}
+.orgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.orgs button{text-align:left;padding:22px 24px;display:flex;flex-direction:column;gap:6px;font-weight:400;font-size:17px;line-height:1.45}.orgs b{font-size:28px;line-height:1.2}.orgs .lvl{color:var(--sub)}.orgs strong{color:var(--ink);margin-right:4px}.orgs em{font-style:normal;font-weight:800;font-size:19px;background:var(--yel);color:#151a33;border-radius:10px;padding:12px 16px;margin-top:10px;text-align:center}
+@media(max-width:760px){.home>div:first-child{order:2}.cheer{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:28px}.cheer p{font-size:18px}.gold span{aspect-ratio:1.3;font-size:60px}.orgs button{padding:16px 18px;gap:3px;font-size:16px}.orgs b{font-size:25px}.orgs{grid-template-columns:minmax(0,1fr)}.ask1{font-size:25px}}
 canvas,button{user-select:none;-webkit-user-select:none}
 @media(max-width:600px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:12px}nav a,nav a[aria-current]{text-align:center;padding:10px 4px;border-radius:10px;font-size:16px}.pick{gap:8px}.pick .seg button{padding:6px 11px}}
 @media(max-width:430px){.long{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><div class="in">
-<div class="row sp"><h1>한자 급수 연습장</h1><div class="row"><div class="seg" id="who" role="group" aria-label="공부하는 사람"></div><div class="seg" id="lv" role="group" aria-label="급수"></div></div></div>
+<div class="row sp"><h1><a href="#first">한자 급수 연습장</a></h1><div class="row"><a href="#first" id="org"></a><div class="seg" id="who" role="group" aria-label="공부하는 사람"></div><div class="seg" id="lv" role="group" aria-label="급수"></div></div></div>
 
 <nav id="nav" aria-label="메뉴"></nav></div></header>
 <main class="in" id="view"><p>한자를 불러오는 중입니다.</p></main>
@@ -199,19 +204,21 @@ const typed = q => P().type && q.acc;
 const isRight = (q, v) => q.w ? v === 'O' : typeof v === 'number' ? v === q.a : !!v && !!q.acc && q.acc.some(a => norm(a) === norm(v));
 
 // ---------- 공통 그리기
-const TABS = [['home', '시작'], ['drill', '연습'], ['cards', '한자 카드'], ['jokbo', '족보'], ['mock', '모의시험'], ['wrong', '오답 연습'], ['info', '시험 안내']];
+const TABS = [['first', '처음'], ['home', '시작'], ['drill', '연습'], ['cards', '한자 카드'], ['jokbo', '족보'], ['mock', '모의시험'], ['wrong', '오답 연습'], ['info', '시험 안내']];
 let here = location.hash.slice(1);
-const tab = () => TABS.some(t => t[0] === here) ? here : 'home';
+const tab = () => TABS.some(t => t[0] === here) ? here : 'first';
 let card = { list: [], i: 0, open: false, f: 'new' }, drill = null, jf = { hide: false, s: '', part: 'han' }, dtype = 'hun', dnum = 10, confirmEnd = false, result = null;
 const press = (v, on, label, attr) => `<button ${attr}="${v}" aria-pressed="${on}">${label}</button>`;
 function head() {
   const p = P();
   $('#who').innerHTML = S.p.map((x, i) => press(i, i === S.who, esc(x.name), 'data-who')).join('');
+  document.body.classList.toggle('first', tab() === 'first');
+  $('#org').innerHTML = `<span>${EXAMS[p.ex].name}</span> 바꾸기`; $('#org').setAttribute('aria-label', `${EXAMS[p.ex].name}, 시험 기관 바꾸기`);
   document.body.classList.toggle('focus', (tab() === 'mock' && !!p.run) || (!!drill && !!drill.q[drill.i]));
   $('#lv').innerHTML = [7, 6, 8].map(l => press(l, l === +p.lv, l + '급', 'data-lv')).join('');
-  $('#nav').innerHTML = TABS.filter(t => t[0] !== 'info').map(([k, n]) => `<a href="#${k}" ${k === tab() ? 'aria-current="page"' : ''}>${n}${k === 'wrong' && Object.keys(wrong()).length ? ' ' + Object.keys(wrong()).length : ''}</a>`).join('');
+  $('#nav').innerHTML = TABS.filter(t => t[0] !== 'info' && t[0] !== 'first').map(([k, n]) => `<a href="#${k}" ${k === tab() ? 'aria-current="page"' : ''}>${n}${k === 'wrong' && Object.keys(wrong()).length ? ' ' + Object.keys(wrong()).length : ''}</a>`).join('');
 }
-function draw() { const r = P().run; if (r && tab() === 'mock') { P().ex = r.ex; P().lv = r.lv; } head(); ({ home: vHome, cards: vCards, jokbo: vJokbo, drill: vDrill, mock: vMock, wrong: vWrong, info: vInfo })[tab()](); }
+function draw() { const r = P().run; if (r && tab() === 'mock') { P().ex = r.ex; P().lv = r.lv; } head(); ({ first: vFirst, home: vHome, cards: vCards, jokbo: vJokbo, drill: vDrill, mock: vMock, wrong: vWrong, info: vInfo })[tab()](); }
 const total = k => k.info.mix.reduce((a, b) => a + b[1], 0);
 
 // ---------- 카드
@@ -342,6 +349,16 @@ function vMock() {
 }
 const bars = k => { const m = Math.max(...k.info.show.map(x => x[1])); return k.info.show.map(([n, c]) => `<div class="type"><span>${n}</span><div class="bar"><i style="width:${c / m * 100}%"></i></div><b>${c}</b></div>`).join(''); };
 const answered = v => v !== null && v !== undefined && v !== '';
+// ---------- 첫 화면: 아빠의 응원과 시험 기관 고르기
+const CHEER = [['우리 딸, 화이팅!', '하루에 열 글자씩이면 충분해. 늘 응원할게.'], ['엄마도 화이팅!', '함께 공부하는 모습이 최고야. 늘 응원할게.']];
+const ORG = { eo: '독음과 훈음을 직접 써서 답하는 시험', dh: '보기에서 답을 고르는 객관식 시험' };
+function vFirst() {
+  const p = P(), [a, b] = CHEER[S.who] || CHEER[0];
+  view.innerHTML = `<section class="cheer"><div class="gold" aria-hidden="true"><span>화</span><span>이</span><span>팅</span></div><div><h2>${a}</h2><p>${b}</p><p class="from">아빠가</p></div></section>
+  <h2 class="ask1">어느 시험을 공부할까요?</h2><div class="orgs">${['eo', 'dh'].map(e => `<button data-enter="${e}"><b>${EXAMS[e].name}</b><span>${ORG[e]}</span>${[7, 6].map(l => { const k = pack(e, l); return `<span class="lvl"><strong>${l}급</strong> 한자 ${k.chars.length}자, 합격 ${total(k)}문항 중 ${k.info.cut}개</span>`; }).join('')}<em>${Object.keys(p.unit?.[e] || {}).length ? '이어서 공부하기' : '공부 시작하기'} ▶</em></button>`).join('')}</div>
+  <p class="mute" style="margin-top:22px">공부하는 사람은 맨 위에서 고릅니다. 기관은 나중에도 바꿀 수 있습니다. <a href="#info">두 시험의 차이와 일정</a></p>`;
+}
+
 // ---------- 시작 화면
 function vHome() {
   const k = K(), p = P(), u = pickUnit(k), us = units(k).filter(x => !x.old), fin = us.filter(x => pass(x.id)).length, kn = know(), left10 = u.cs.filter(x => !kn[x.c]).length, wn = Object.keys(wrong()).length, r = p.run;
@@ -355,7 +372,7 @@ function vHome() {
   ${step('unit', 'data-start="unit"', '연습 문제 풀기', '외운 한자로 20문제, 바로 정답을 알려 줘요')}
   ${step('wrong', 'data-start="wrong"', '틀린 문제 다시 풀기', wn ? `${wn}개가 모여 있어요` : '아직 틀린 문제가 없어요', !wn)}
   ${r ? '' : step('mock', 'data-to="mock"', '모의시험 보기', `${total(k)}문항, ${k.info.min}분. ${k.info.cut}개 맞히면 합격`)}</div></section>
-  <p class="mute">${EXAMS[k.ex].name} ${k.lv}급 기준입니다. <a href="#info">시험 일정과 기관 바꾸기</a></p>`;
+  <p class="mute">${EXAMS[k.ex].name} ${k.lv}급 기준입니다. <a href="#first">시험 기관 바꾸기</a> <a href="#info" style="margin-left:12px">시험 일정</a></p>`;
 }
 // 유형별 푸는 법 [설명, 예로 든 한자, 예시]
 const HOW = {
@@ -440,6 +457,7 @@ document.addEventListener('click', e => {
   if ('ucard' in d) { card.f = 'unit'; card.key = ''; nav('cards'); return; }
   if ('submit' in d) return submit();
   if ('clear' in d) return $('#pad').wipe();
+  if ('enter' in d) { P().ex = d.enter; card.key = ''; save(); nav('home'); return; }
   if ('to' in d) { nav(d.to); return; }
   if ('resume' in d) { nav('mock'); return; }
   if ('o' in d) { if (tab() === 'mock') { const r = P().run; const at = r.i; r.v[at] = +d.o; save(); if (P().auto !== false) setTimeout(() => { if (P().run === r && r.i === at && tab() === 'mock' && !confirmEnd) move(1); }, 350); document.querySelectorAll('.opts button').forEach((x, i) => { x.className = i === r.v[r.i] ? 'sel' : ''; x.setAttribute('aria-pressed', i === r.v[r.i]); }); marks(); } else { drill.v = +d.o; settle(+d.o === drill.q[drill.i].a); } return; }
