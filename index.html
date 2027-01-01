@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>한자 급수 연습장</title>
+<meta name="claude:search" content="한국어문회와 대한검정회 한자 급수 시험 8급, 7급, 6급을 준비하는 학습 사이트. 한자를 10자 안팎씩 나눈 단계별 연습, 섞어 풀기, 유형별 연습, 한자 카드, 족보, 시간 제한 모의시험으로 공부하고 틀린 문제를 다시 푼다. 딸과 엄마의 기록이 따로 저장된다. 쪽빛 바탕에 원고지 칸 모양의 한자 단어장, 한자 퀴즈, 플래시카드.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#151a33,#eef1ff);--sub:light-dark(#525a7c,#aab3d8);--line:light-dark(#d5daee,#2e3866);--soft:light-dark(#eef1fc,#19214a);--blue:light-dark(#2238a6,#8fa2ff);--band:light-dark(#2238a6,#1a2872);--yel:#ffd532;--red:light-dark(#d92c2c,#ff8078);--paper:light-dark(#fff,#f4f5fb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gothic A1","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.hj{font-family:"Noto Serif KR","Batang",serif;font-weight:700}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+header{background:var(--band);color:#fff;padding-block:14px 0}
+h1{font-size:24px;line-height:1.1;margin:0;font-weight:800}h2{font-size:30px;line-height:1.15;margin:0 0 6px;font-weight:800}h3{font-size:20px;margin:0 0 10px;font-weight:800}p{margin:0 0 12px;max-width:65ch}
+button,input,select{font:inherit;color:inherit}
+button{min-height:46px;padding:8px 18px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;cursor:pointer}
+button:hover{border-color:var(--blue)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+button.go{background:var(--yel);border-color:var(--yel);color:#151a33;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.seg{display:inline-flex;background:#ffffff26;border-radius:12px;padding:4px;gap:2px}
+.seg button{border:0;background:none;color:#fff;min-height:44px;padding:6px 15px}.seg button[aria-pressed=true]{background:#fff;color:#2238a6}
+.pick{margin-top:12px}
+nav{display:flex;overflow-x:auto;margin-top:12px;gap:4px}nav a{flex:none;color:#fff;text-decoration:none;padding:11px 16px;font-weight:600;border-radius:10px 10px 0 0}nav a[aria-current]{background:var(--bg);color:var(--ink);font-weight:800}
+main{padding-block:28px 60px;min-height:70vh}section{margin-bottom:44px}
+.cards{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
+.tile{width:100%;max-width:470px;aspect-ratio:1;margin:auto;display:grid;place-items:center;position:relative;background:var(--paper);border:4px solid #d92c2c;border-radius:4px;color:#151a33;padding:0;cursor:pointer}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(#e9a0a0,#e9a0a0) 50%/1.5px 100% no-repeat,linear-gradient(#e9a0a0,#e9a0a0) 0 50%/100% 1.5px no-repeat}
+.tile .hj{position:relative;font-size:min(58vw,310px);line-height:1}
+.tile.pair .hj{font-size:min(30vw,150px)}
+.ans{font-size:34px;font-weight:800;min-height:1.5em;line-height:1.3}
+.bar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--yel)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 30px;margin:14px 0 20px}.facts b{display:block;font-size:30px;line-height:1.1;font-weight:800}.facts span{color:var(--sub);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button{min-height:44px;padding:6px 15px;border-radius:22px}.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.grid button{display:block;padding:10px 4px;text-align:center;line-height:1.3;border-width:1px}.grid .hj{display:block;font-size:42px;line-height:1.2}.grid small{font-size:15px}.grid em{display:block;font-style:normal;font-size:13px;color:var(--sub)}
+.grid .ok{background:var(--soft);border-color:var(--blue)}.hide small{filter:blur(7px)}.hide button:focus small,.hide button:hover small,.hide li:hover span{filter:none}.hide li span{filter:blur(6px)}
+ul.w{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px}ul.w li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:9px 0}ul.w .hj{flex:none;font-size:25px;min-width:3.1em}
+ul.w.id .hj{min-width:4.4em}
+.type{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:7px 0}.type .bar{height:20px;border-radius:3px}.type .bar i{background:var(--blue)}.type b{text-align:right}
+.q{max-width:760px;margin:auto}.q .ask{font-size:18px;color:var(--sub);font-weight:600;margin-bottom:4px}
+.stem{font-size:27px;line-height:1.5;margin:8px 0 20px;min-height:90px;display:grid;align-content:center}.stem .big{font-size:100px;line-height:1.15}.stem .mid{font-size:58px;line-height:1.3}.stem u{text-underline-offset:7px;text-decoration-thickness:2px}.stem u.hj{font-size:1.2em}
+.stem svg{width:210px;height:190px;background:#fff;border:2px solid var(--line);border-radius:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.opts button{min-height:72px;font-size:20px;text-align:left;display:flex;gap:10px;align-items:center;line-height:1.35}.opts .hj{font-size:34px;line-height:1.2}.opts i{font-style:normal;color:var(--sub);flex:none}
+.opts .sel{border-color:var(--blue);background:var(--soft)}.opts .right{border-color:var(--blue);background:var(--blue);color:var(--bg)}.opts .right i{color:inherit}.opts .bad{border-color:var(--red);color:var(--red)}
+.fb{margin:18px 0;padding:14px 18px;background:var(--soft);border-radius:10px;font-size:18px}.fb b{font-size:20px}
+input[type=text]{width:100%;max-width:420px;min-height:56px;font-size:22px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+canvas{display:block;max-width:100%;touch-action:none;background:#fff;border:3px solid #d92c2c;border-radius:4px;cursor:crosshair}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:26px}.nums button{padding:0;min-height:44px;border-width:1px;font-size:15px}.nums .did{background:var(--soft)}.nums .cur{border:3px solid var(--blue)}
+.ask2{background:var(--yel);color:#151a33;padding:16px 20px;border-radius:10px;margin:18px 0}.ask2 button{color:#151a33;background:#fff;border-color:#fff}
+.score{font-size:clamp(70px,16vw,130px);line-height:1;font-weight:800}
+.rev{border-bottom:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.rev .hj{font-size:28px}.rev img{height:70px;border:1px solid var(--line);background:#fff}
+.x{color:var(--red);font-weight:800}.mute{color:var(--sub);font-size:15px}a{color:var(--blue)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);font-size:16px;vertical-align:top}
+footer{background:var(--band);color:#fff;padding-block:22px;font-size:15px}footer a{color:#fff}
+@media(max-width:760px){.cards,.two{grid-template-columns:minmax(0,1fr);gap:22px}.cards h2{font-size:25px}.tile{max-width:320px}.tile .hj{font-size:min(54vw,210px)}.seg button{padding:6px 12px}.opts button{min-height:64px;font-size:18px;padding:8px 12px}.stem{font-size:23px}td,th{font-size:14px}.type{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:15px}}
+.unit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}.sheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:3px solid #d92c2c;background:var(--paper);color:#151a33}.sheet div{text-align:center;padding:14px 2px 10px;border:1px solid #e9a0a0}.sheet .hj{display:block;font-size:clamp(34px,5.4vw,66px);line-height:1.2}.sheet small{font-size:15px;font-weight:600}
+.steps{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px;align-items:center;margin:10px 0}.steps div{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}.steps button{padding:5px 2px;min-height:56px;font-size:20px;line-height:1.15}.steps small{display:block;font-size:13px;font-weight:400}.steps .done{background:var(--yel);border-color:var(--yel);color:#151a33}.steps [aria-pressed=true]{border:3px solid var(--blue)}
+@media(max-width:760px){.unit{grid-template-columns:minmax(0,1fr);gap:20px}}@media(max-width:600px){.sheet small{font-size:13px}.steps{grid-template-columns:minmax(0,1fr)}}
+.step{display:block;width:100%;text-align:left;padding:13px 20px;margin-top:10px;min-height:70px}.step b{display:block;font-size:21px;line-height:1.3}.step span{font-size:16px;font-weight:400}
+.focus nav,.focus #who,.focus #lv,.focus footer{display:none}.focus header{padding-bottom:14px}.focus main{padding-top:20px}
+.how{background:var(--soft);border-radius:8px;padding:9px 14px;margin:6px 0 0;font-size:17px;max-width:none}.how b{margin-right:6px}.no{font-size:30px;font-weight:800}
+.dock{position:sticky;bottom:0;display:flex;gap:10px;background:var(--bg);padding:14px 0;margin-top:22px;border-top:1px solid var(--line);z-index:2}.dock button{flex:1;min-height:58px;font-size:19px;padding:8px}.dock #nx,.dock .go{flex:1.6}
+.ends{display:grid;gap:10px;margin-top:24px}.ends button,.big2{min-height:60px;font-size:20px}.big2{padding-inline:44px}.guide{padding-left:1.4em;margin:0 0 20px}.guide li{margin:6px 0}
+@media(max-width:600px){.stem .big{font-size:78px}.stem{min-height:70px;margin:8px 0 14px}}
+.opts button:disabled{opacity:.7}.opts .right:disabled,.opts .bad:disabled{opacity:1}.nums .did{background:var(--blue);color:var(--bg)}.nums .cur{outline:3px solid #ff7a1a;border-color:transparent}.ends{margin:16px 0 4px}
+@media(max-width:760px){.home>div:first-child{order:2}}
+canvas,button{user-select:none;-webkit-user-select:none}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:12px}nav a,nav a[aria-current]{text-align:center;padding:10px 4px;border-radius:10px;font-size:16px}.pick{gap:8px}.pick .seg button{padding:6px 11px}}
+@media(max-width:430px){.long{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in">
+<div class="row sp"><h1>한자 급수 연습장</h1><div class="row"><div class="seg" id="who" role="group" aria-label="공부하는 사람"></div><div class="seg" id="lv" role="group" aria-label="급수"></div></div></div>
+
+<nav id="nav" aria-label="메뉴"></nav></div></header>
+<main class="in" id="view"><p>한자를 불러오는 중입니다.</p></main>
+<footer><div class="in">모의시험과 연습 문제는 배정한자로 새로 만든 문제이며 실제 기출문제가 아닙니다. 두 기관과 관계없는 개인 학습용 사이트입니다. 기록은 지금 쓰는 기기의 브라우저에만 저장됩니다.</div></footer>
+<script src="data.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), view = $('#view');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hj = (t, c = '') => `<span class="hj ${c}" lang="ko">${t}</span>`;
+const CIRC = '①②③④';
+
+// ---------- 데이터 준비
+const SETS = { eo: {}, dh: {} };
+for (const [k, o] of [['eo', EO], ['dh', DH]]) for (const g in o) SETS[k][g] = parse(o[g]).map(x => ({ ...x, g }));
+const words = WORDS.split('\n').map(l => { const [w, r, m, s] = l.split('|'); return { w, r, m, s }; });
+const idioms = IDIOMS.split('\n').map(l => { const [w, r, m] = l.split('|'); return { w, r, m }; });
+const orders = ORDER.split('\n').map(l => { const [c, d, n] = l.split('|'); return { c, d, n: +n }; });
+const pairs = s => s.split(' ');
+const cache = {};
+function pack(ex, lv) {
+  const key = ex + lv; if (cache[key]) return cache[key];
+  const chars = EXAMS[ex].lv[lv].add.flatMap(g => SETS[ex][g]), map = Object.fromEntries(chars.map(x => [x.c, x]));
+  const has = w => [...w].every(c => map[c]);
+  const ws = words.filter(x => has(x.w));
+  return cache[key] = { ex, lv, chars, map, has, words: ws, idioms: idioms.filter(x => has(x.w)), orders: orders.filter(x => map[x.c]),
+    ant: pairs(ANT).filter(has), syn: pairs(SYN).filter(has), info: EXAMS[ex].lv[lv] };
+}
+const snd = x => x.h.map(h => h.split(' ').pop());
+
+// ---------- 저장
+const KEY = 'hanja-v1';
+let S = { who: 0, p: [{ name: '딸', ex: 'eo', lv: 8, type: false, know: {}, wrong: {}, hist: [], run: null }, { name: '엄마', ex: 'eo', lv: 8, type: true, know: {}, wrong: {}, hist: [], run: null }] };
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.p && o.p.length === 2) S = o; } catch (e) {}
+// 전에 저장된 기록은 두고, 고른 시험만 한 번 어문회 7급으로 맞춘다
+if ((S.v || 0) < 2) { S.v = 2; S.p.forEach(p => { p.ex = 'eo'; p.lv = 7; }); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const P = () => S.p[S.who], K = () => pack(P().ex, P().lv);
+const know = () => P().know[P().ex] ||= {}, wrong = () => P().wrong[P().ex] ||= {};
+function addWrong(q) { const w = wrong(); w[q.k] = { q: { ...q }, n: (w[q.k]?.n || 0) + 1, ok: 0 }; save(); }
+
+// ---------- 그림 문제
+function pic(c) {
+  const B = '#2238a6', R = '#e23c2e', Y = '#ffc81f', G = '#2f8f4e', N = '#8a5a33';
+  const W = s => `<svg viewBox="0 0 200 180" role="img" aria-label="그림 문제">${s}</svg>`, n = '一二三四五六七八九十'.indexOf(c) + 1;
+  if (n) { let s = ''; for (let i = 0; i < n; i++) { const r = i / 5 | 0, rows = n > 5 ? 2 : 1, col = i % 5, len = r ? n - 5 : Math.min(n, 5); s += `<circle cx="${100 + (col - (len - 1) / 2) * 36}" cy="${rows === 1 ? 90 : 62 + r * 54}" r="15" fill="${R}"/><path d="M${100 + (col - (len - 1) / 2) * 36} ${(rows === 1 ? 90 : 62 + r * 54) - 14}q3-10 10-10" stroke="${G}" stroke-width="4" fill="none"/>`; } return W(s); }
+  const d = '東西南北'.indexOf(c);
+  if (d >= 0) { const a = [[160, 90], [40, 90], [100, 152], [100, 28]]; return W(`<circle cx="100" cy="90" r="78" fill="#eef1fc"/><path d="M100 30L112 90L100 150L88 90Z" fill="${B}"/><text x="100" y="98" text-anchor="middle" font-size="20" fill="#fff"></text>${a.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${i === d ? R : '#c5cceb'}"/>`).join('')}<path d="M100 2l7 9h-14z" fill="#151a33"/><text x="125" y="14" font-size="13" fill="#151a33">위쪽이 북쪽</text>`); }
+  return W({
+    日: `<circle cx="100" cy="90" r="38" fill="${R}"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M100 38V16" stroke="${Y}" stroke-width="9" stroke-linecap="round" transform="rotate(${a} 100 90)"/>`).join('')}`,
+    月: `<rect width="200" height="180" fill="#1a2260"/><path d="M122 30A62 62 0 1 0 150 128A52 52 0 0 1 122 30Z" fill="${Y}"/><circle cx="160" cy="50" r="3" fill="#fff"/><circle cx="40" cy="36" r="3" fill="#fff"/>`,
+    山: `<rect width="200" height="180" fill="#d9ecff"/><path d="M0 160L60 60L100 120L140 30L200 160V180H0Z" fill="${G}"/><path d="M140 30L124 66L138 60L148 70L157 66Z" fill="#fff"/>`,
+    火: `<path d="M100 14C112 54 152 70 146 118C142 150 122 168 100 168C76 168 56 150 54 120C52 94 72 84 76 60C88 70 92 80 92 90C102 70 104 44 100 14Z" fill="${R}"/><path d="M102 96C112 118 124 126 120 144C116 158 108 162 100 162C88 162 80 152 80 140C80 124 98 118 102 96Z" fill="${Y}"/>`,
+    木: `<rect x="88" y="90" width="24" height="78" fill="${N}"/><circle cx="100" cy="56" r="42" fill="${G}"/><circle cx="62" cy="80" r="28" fill="${G}"/><circle cx="138" cy="80" r="28" fill="${G}"/><path d="M40 168H160" stroke="${N}" stroke-width="6"/>`,
+    水: `<path d="M100 16C124 56 148 84 148 116A48 48 0 0 1 52 116C52 84 76 56 100 16Z" fill="#2f8fe0"/><path d="M76 116A26 26 0 0 0 96 142" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    門: `<path d="M30 30H170V44H30Z" fill="#3a3f5c"/><rect x="42" y="44" width="116" height="122" fill="${N}"/><path d="M100 44V166" stroke="#3b2413" stroke-width="4"/><circle cx="90" cy="108" r="6" fill="${Y}"/><circle cx="110" cy="108" r="6" fill="${Y}"/><path d="M52 56h38v36H52zM110 56h38v36h-38z" fill="#e8d3b2"/>`,
+    大: `<circle cx="76" cy="92" r="62" fill="${B}"/><circle cx="172" cy="138" r="14" fill="#c5cceb"/><path d="M150 22L122 44" stroke="${R}" stroke-width="8"/><path d="M114 52l22-4-14-16z" fill="${R}"/>`,
+    小: `<circle cx="76" cy="92" r="62" fill="#c5cceb"/><circle cx="172" cy="138" r="14" fill="${B}"/><path d="M172 72V102" stroke="${R}" stroke-width="8"/><path d="M172 116l-11-18h22z" fill="${R}"/>`,
+    上: `<rect x="40" y="96" width="120" height="14" fill="${N}"/><path d="M50 110v56M150 110v56" stroke="${N}" stroke-width="12"/><circle cx="100" cy="72" r="24" fill="${R}"/>`,
+    下: `<rect x="40" y="60" width="120" height="14" fill="${N}"/><path d="M50 74v92M150 74v92" stroke="${N}" stroke-width="12"/><circle cx="100" cy="142" r="24" fill="${R}"/>`,
+    中: `<circle cx="100" cy="90" r="76" fill="#c5cceb"/><circle cx="100" cy="90" r="50" fill="#fff"/><circle cx="100" cy="90" r="24" fill="${R}"/>`,
+    口: `<path d="M30 90Q70 46 100 66Q130 46 170 90Q130 146 100 146Q70 146 30 90Z" fill="${R}"/><path d="M52 90Q100 76 148 90Q124 116 100 116Q76 116 52 90Z" fill="#5c1010"/><path d="M62 88Q100 78 138 88L132 97H68Z" fill="#fff"/>`,
+    目: `<path d="M18 92Q100 14 182 92Q100 166 18 92Z" fill="#fff" stroke="#151a33" stroke-width="7"/><circle cx="100" cy="90" r="33" fill="${N}"/><circle cx="100" cy="90" r="16" fill="#151a33"/><circle cx="110" cy="80" r="6" fill="#fff"/>` }[c]);
+}
+
+// ---------- 문제 만들기
+const take = (arr, n, bad = () => false) => shuf(arr).filter(x => !bad(x)).slice(0, n);
+function opts(right, wrongs) { const o = shuf([right, ...new Set(wrongs.filter(x => x !== right))].slice(0, 4)); return { o, a: o.indexOf(right) }; }
+const under = (w, blank) => w.s.replace('{}', blank);
+const NAMES = { pic: '그림 보고 한자', hun: '한자의 훈음', char: '훈음 보고 한자', snd: '한 글자 음', read: '낱말 독음', sread: '문장 속 독음', mean: '낱말 뜻', word: '뜻 보고 한자어', sword: '문장 속 한자어', ant: '반의어', syn: '유의어', homo: '동음이의어', idiom: '사자성어 완성', order: '필순', stroke: '총획', calc: '숫자 한자', write: '한자 쓰기' };
+function pool(t, k) {
+  return ({ pic: () => k.chars.filter(x => PICS[x.c]), hun: () => k.chars, char: () => k.chars, snd: () => k.chars, stroke: () => k.chars,
+    read: () => k.words, mean: () => k.words, word: () => k.words, sread: () => k.words.filter(x => x.s), sword: () => k.words.filter(x => x.s),
+    write: () => { const b = k.ex === 'eo' && +k.lv === 6 ? pack('eo', 7) : k; return b.words; },
+    ant: () => k.ant, syn: () => k.ex === 'eo' && +k.lv === 6 ? k.syn : [], idiom: () => k.idioms, order: () => k.orders,
+    homo: () => k.ex === 'eo' && +k.lv === 6 ? k.chars.filter(x => x.h.length === 1 && k.chars.some(y => y.c !== x.c && y.h.length === 1 && snd(y)[0] === snd(x)[0])) : [],
+    calc: () => k.map['十'] ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : [] }[t])();
+}
+const partners = (list, c) => pairs(list).filter(p => p.includes(c)).map(p => p.replace(c, ''));
+function build(t, x, k) {
+  const C = k.chars, q = { t, k: t + ':' + (x.w || x.c || x) };
+  const near = (f, n = 12) => take(C, n, f).map(y => y);
+  const hunOf = y => y.h[0];
+  const set = (r, w) => Object.assign(q, opts(r, w));
+  const wordX = (x.w ? x.r.length : 0);
+  const fakeRead = () => { const same = take(k.words, 40, y => y.r.length !== wordX || y.r === x.r), sh = same.filter(y => [...y.r].some((c, i) => c === x.r[i])); return [...sh.slice(0, 2), ...same].map(y => y.r).concat(swap(x.r, y => snd(y)[0])); };
+  // 같은 길이의 낱말이 모자라면 한 글자만 바꾼 보기를 더한다
+  const swap = (s, f) => take(C, 8, y => s.includes(f(y))).map((y, i) => [...s].map((c, j) => j === i % s.length ? f(y) : c).join('')).filter(z => !words.some(y => y.w === z));
+  const fakeWord = () => { const rev = [...x.w].reverse().join(''), same = take(k.words, 60, y => y.w.length !== x.w.length || y.w === x.w || y.r === x.r), sh = same.filter(y => [...y.w].some(c => x.w.includes(c))); const r = x.w.length === 2 && rev !== x.w && !words.some(y => y.w === rev) ? [rev] : []; return [...r, ...sh.slice(0, 3 - r.length), ...same].map(y => y.w || y).concat(swap(x.w, y => y.c)); };
+  const info = y => `${hj(y.c)} ${y.h.join(', ')}`;
+  const winfo = () => `${hj(x.w)} ${x.r}: ${x.m} (${[...x.w].map(c => k.map[c].h[0]).join(', ')})`;
+  if (t === 'pic') { q.ask = '그림에 알맞은 한자를 고르세요.'; q.stem = pic(x.c); q.hjo = 1; const no = { 日: '火月', 月: '日', 大: '小一', 小: '大一', 一: '大小' }[x.c] || ''; set(x.c, near(y => no.includes(y.c)).map(y => y.c)); q.why = info(x); }
+  if (t === 'hun') { q.ask = '한자의 훈(뜻)과 음을 고르세요.'; q.ask2 = '한자의 훈(뜻)과 음을 쓰세요. 보기: 하늘 천'; q.stem = hj(x.c, 'big'); set(hunOf(x), near(y => y.h[0] === x.h[0]).map(hunOf)); q.acc = x.h; q.why = info(x); }
+  if (t === 'char') { q.ask = '훈과 음에 알맞은 한자를 고르세요.'; q.stem = `<b class="mid">${x.h[0]}</b>`; q.hjo = 1; const m = MIX.find(s => s.includes(x.c)) || ''; set(x.c, [...shuf([...m].filter(c => k.map[c] && c !== x.c)).slice(0, 2), ...near(y => y.h[0] === x.h[0]).map(y => y.c)]); q.why = info(x); }
+  if (t === 'snd') { q.ask = '한자의 음(소리)을 고르세요.'; q.ask2 = '한자의 음(소리)을 쓰세요.'; q.stem = hj(x.c, 'big'); const s = snd(x); set(s[0], near(y => snd(y).some(z => s.includes(z)), 30).map(y => snd(y)[0])); q.acc = s; q.why = info(x); }
+  if (t === 'stroke') { q.ask = '한자의 총획수를 고르세요.'; q.stem = hj(x.c, 'big'); const base = Math.max(1, x.n - (Math.random() * 4 | 0)); q.o = [0, 1, 2, 3].map(i => base + i + '획'); q.a = x.n - base; q.why = `${info(x)}, 총 ${x.n}획`; }
+  if (t === 'read') { q.ask = '낱말을 바르게 읽은 것을 고르세요.'; q.ask2 = '낱말의 독음을 쓰세요.'; q.stem = hj(x.w, 'big'); set(x.r, fakeRead()); q.acc = [x.r]; q.why = winfo(); }
+  if (t === 'sread') { q.ask = '밑줄 친 낱말을 바르게 읽은 것을 고르세요.'; q.ask2 = '밑줄 친 낱말의 독음을 쓰세요.'; q.stem = `<div>${under(x, `<u class="hj">${x.w}</u>`)}</div>`; set(x.r, fakeRead()); q.acc = [x.r]; q.why = winfo(); }
+  if (t === 'mean') { q.ask = '낱말의 뜻으로 알맞은 것을 고르세요.'; q.stem = hj(x.w, 'big'); q.long = 1; set(x.m, take(k.words, 8, y => y.w === x.w || y.r === x.r).map(y => y.m)); q.why = winfo(); }
+  if (t === 'word') { q.ask = '낱말을 한자로 바르게 쓴 것을 고르세요.'; q.stem = `<div><b>${x.r}</b>: ${x.m}</div>`; q.hjo = 1; set(x.w, fakeWord()); q.why = winfo(); }
+  if (t === 'sword') { q.ask = '밑줄 친 낱말을 한자로 바르게 쓴 것을 고르세요.'; q.stem = `<div>${under(x, `<u>${x.r}</u>`)}</div>`; q.hjo = 1; set(x.w, fakeWord()); q.why = winfo(); }
+  if (t === 'write') { q.ask = '낱말을 한자로 써 보세요.'; q.stem = `<div><b>${x.r}</b>: ${x.m}</div>`; q.w = x.w; q.why = winfo(); }
+  if (t === 'ant' || t === 'syn') { const i = Math.random() * 2 | 0, c = x[i], r = x[1 - i], list = t === 'ant' ? ANT : SYN, no = partners(list, c); q.ask = t === 'ant' ? '뜻이 반대되거나 상대되는 한자를 고르세요.' : '뜻이 같거나 비슷한 한자를 고르세요.'; q.stem = hj(c, 'big'); q.hjo = 1; set(r, near(y => y.c === c || no.includes(y.c)).map(y => y.c)); q.why = `${info(k.map[c])} ${t === 'ant' ? '↔' : '='} ${info(k.map[r])}`; }
+  if (t === 'homo') { const s = snd(x)[0], r = take(C.filter(y => y.c !== x.c && y.h.length === 1 && snd(y)[0] === s), 1)[0]; q.ask = '음은 같고 뜻이 다른 한자를 고르세요.'; q.stem = hj(x.c, 'big'); q.hjo = 1; set(r.c, near(y => snd(y).includes(s)).map(y => y.c)); q.why = `${info(x)} / ${info(r)}`; }
+  if (t === 'idiom') { const i = Math.random() * 4 | 0, r = x.w[i]; q.ask = '□에 들어갈 한자를 고르세요.'; q.stem = `<div>${hj([...x.w].map((c, j) => j === i ? '□' : c).join(''), 'mid')}<br>${x.m}</div>`; q.hjo = 1; set(r, near(y => y.c === r).map(y => y.c)); q.why = `${hj(x.w)} ${x.r}: ${x.m}`; }
+  if (t === 'order') { const tot = k.map[x.c].n, all = Array.from({ length: Math.max(4, tot) }, (_, i) => i + 1); q.ask = `${x.d}은 몇 번째로 쓰나요?`; q.stem = hj(x.c, 'big'); const o = [x.n, ...take(all, 3, n => n === x.n)].sort((a, b) => a - b); q.o = o.map(n => n + '번째'); q.a = o.indexOf(x.n); q.why = `${hj(x.c)}의 ${x.d}은 ${x.n}번째 획입니다.`; }
+  if (t === 'calc') { const a = Math.min(10, x + 1 + (Math.random() * (10 - x) | 0)), N = '一二三四五六七八九十', r = a - x; q.ask = '답을 한자로 바르게 쓴 것을 고르세요.'; q.stem = `<div>귤 ${a}개 중에서 ${x}개를 먹었습니다. 남은 귤은 몇 개인가요?</div>`; q.hjo = 1; set(N[r - 1], take([...N], 5, c => c === N[r - 1])); q.why = `${a} - ${x} = ${r}, ${hj(N[r - 1])}`; }
+  return q;
+}
+function makeList(mix, k) {
+  const used = {}, seen = {}, out = [];
+  for (const [t, n] of mix) {
+    const fam = ['read', 'sread', 'mean', 'word', 'sword', 'write'].includes(t) ? 'w' : ['hun', 'char', 'snd', 'pic', 'stroke'].includes(t) ? 'c' : t;
+    const u = used[fam] ||= new Set(), id = x => x.w || x.c || String(x), p = pool(t, k);
+    let got = take(p, n, x => u.has(id(x)));
+    if (got.length < n) { const s = seen[t] || new Set(); got = got.concat(take(p, n - got.length, x => got.includes(x) || s.has(id(x)))); }
+    got.forEach(x => { u.add(id(x)); (seen[t] ||= new Set()).add(id(x)); out.push(build(t, x, k)); });
+  }
+  return out;
+}
+const norm = s => String(s).replace(/[\s,()·]/g, '');
+const typed = q => P().type && q.acc;
+const isRight = (q, v) => q.w ? v === 'O' : typeof v === 'number' ? v === q.a : !!v && !!q.acc && q.acc.some(a => norm(a) === norm(v));
+
+// ---------- 공통 그리기
+const TABS = [['home', '시작'], ['drill', '연습'], ['cards', '한자 카드'], ['jokbo', '족보'], ['mock', '모의시험'], ['wrong', '오답 연습'], ['info', '시험 안내']];
+let here = location.hash.slice(1);
+const tab = () => TABS.some(t => t[0] === here) ? here : 'home';
+let card = { list: [], i: 0, open: false, f: 'new' }, drill = null, jf = { hide: false, s: '', part: 'han' }, dtype = 'hun', dnum = 10, confirmEnd = false, result = null;
+const press = (v, on, label, attr) => `<button ${attr}="${v}" aria-pressed="${on}">${label}</button>`;
+function head() {
+  const p = P();
+  $('#who').innerHTML = S.p.map((x, i) => press(i, i === S.who, esc(x.name), 'data-who')).join('');
+  document.body.classList.toggle('focus', (tab() === 'mock' && !!p.run) || (!!drill && !!drill.q[drill.i]));
+  $('#lv').innerHTML = [7, 6, 8].map(l => press(l, l === +p.lv, l + '급', 'data-lv')).join('');
+  $('#nav').innerHTML = TABS.filter(t => t[0] !== 'info').map(([k, n]) => `<a href="#${k}" ${k === tab() ? 'aria-current="page"' : ''}>${n}${k === 'wrong' && Object.keys(wrong()).length ? ' ' + Object.keys(wrong()).length : ''}</a>`).join('');
+}
+function draw() { const r = P().run; if (r && tab() === 'mock') { P().ex = r.ex; P().lv = r.lv; } head(); ({ home: vHome, cards: vCards, jokbo: vJokbo, drill: vDrill, mock: vMock, wrong: vWrong, info: vInfo })[tab()](); }
+const total = k => k.info.mix.reduce((a, b) => a + b[1], 0);
+
+// ---------- 카드
+function dealCards() {
+  const k = K(), kn = know(), own = k.info.add.filter(g => g[0] === String(k.lv));
+  if (card.f === 'unit' && card.key && card.key !== k.ex + k.lv + S.who) card.f = 'new';
+  const un = card.f === 'unit' ? pickUnit(k).cs.map(x => x.c) : [];
+  const f = { unit: x => un.includes(x.c), new: x => own.includes(x.g), all: () => true, un: x => !kn[x.c] }[card.f];
+  card.list = shuf(k.chars.filter(f)).map(x => x.c); card.i = 0; card.open = false; card.key = k.ex + k.lv + S.who;
+}
+function vCards() {
+  const k = K(); if (card.key !== k.ex + k.lv + S.who) dealCards();
+  const kn = know(), done = k.chars.filter(x => kn[x.c]).length, c = card.list[card.i], x = k.map[c], ws = c ? k.words.filter(w => w.w.includes(c)).slice(0, 3) : [];
+  const pu = pickUnit(k), chips = `<div class="chips">${press('unit', card.f === 'unit', gname(pu.g) + ' ' + pu.n + '단계', 'data-cf')}${press('new', card.f === 'new', k.lv + '급 새 한자', 'data-cf')}${press('all', card.f === 'all', '전체 ' + k.chars.length + '자', 'data-cf')}${press('un', card.f === 'un', '아직 못 외운 한자', 'data-cf')}</div>`;
+  view.innerHTML = `<div class="cards">${x ? `<button class="tile" data-flip aria-label="${card.open ? '한자 ' + x.h[0] : '한자 카드, 눌러서 뜻과 음 보기'}">${hj(c)}</button>` : `<div class="tile pair">${hj('끝')}</div>`}
+  <div><h2>${EXAMS[k.ex].name} ${k.lv}급, ${k.chars.length}자 중 ${done}자를 외웠어요</h2><div class="bar" role="img" aria-label="${done}자 완료"><i style="width:${done / k.chars.length * 100}%"></i></div>${chips}
+  ${x ? `<div class="ans" aria-live="polite">${card.open ? x.h.join('<br>') : '뜻과 음을 말해 보세요'}</div>${card.open ? `<p>총 ${x.n}획${ws.length ? '. ' + ws.map(w => `${hj(w.w)} ${w.r}`).join(', ') : ''}</p><div class="row"><button class="go" data-know="1">알아요</button><button data-know="0">다시 볼래요</button></div>` : `<div class="row"><button class="go" data-flip>뜻과 음 보기</button></div>`}<p class="mute" style="margin-top:16px">${card.i + 1} / ${card.list.length}장</p>`
+  : `<p class="ans">${card.list.length ? '이 묶음을 다 봤어요' : '모두 외웠어요'}</p><div class="row"><button class="go" data-deal>다시 섞어 보기</button><a href="#drill">연습하러 가기</a></div>`}</div></div>`;
+}
+
+// ---------- 족보
+function vJokbo() {
+  const k = K(), kn = know(), s = jf.s.trim();
+  const parts = [['han', '배정한자'], ['word', '낱말'], ['idiom', '사자성어'], ['rel', '반의어' + (k.ex === 'eo' && +k.lv === 6 ? '·유의어' : '')], ['mix', '헷갈리는 한자'], ['order', '필순']];
+  const hit = (...a) => !s || a.join(' ').includes(s);
+  const pairRow = (p, m) => `<li>${hj(p[0] + ' ' + m + ' ' + p[1])}<span>${k.map[p[0]].h[0]}, ${k.map[p[1]].h[0]}</span></li>`;
+  let b = '';
+  if (jf.part === 'han') b = k.info.add.slice().reverse().map(g => { const l = k.chars.filter(x => x.g === g && hit(x.c, ...x.h)); return l.length ? `<section><h3>${gname(g)} 한자 ${SETS[k.ex][g].length}자</h3><div class="grid">${l.map(x => `<button data-mark="${x.c}" class="${kn[x.c] ? 'ok' : ''}" aria-pressed="${!!kn[x.c]}">${hj(x.c)}<small>${x.h[0]}</small><em>${x.h[1] ? x.h[1] + ' · ' : ''}${x.n}획</em></button>`).join('')}</div></section>` : ''; }).join('') || '<p>찾는 한자가 이 급수에 없습니다.</p>';
+  if (jf.part === 'word') b = `<ul class="w">${k.words.filter(w => hit(w.w, w.r, w.m)).map(w => `<li>${hj(w.w)}<span><b>${w.r}</b> ${w.m}</span></li>`).join('')}</ul>`;
+  if (jf.part === 'idiom') b = `<ul class="w id">${k.idioms.filter(w => hit(w.w, w.r, w.m)).map(w => `<li>${hj(w.w)}<span><b>${w.r}</b><br>${w.m}</span></li>`).join('')}</ul>`;
+  if (jf.part === 'rel') b = `<section><h3>뜻이 반대되거나 상대되는 한자</h3><ul class="w">${k.ant.filter(p => hit(p, k.map[p[0]].h, k.map[p[1]].h)).map(p => pairRow(p, '↔')).join('')}</ul></section>` + (k.ex === 'eo' && +k.lv === 6 ? `<section><h3>뜻이 같거나 비슷한 한자</h3><ul class="w">${k.syn.filter(p => hit(p, k.map[p[0]].h, k.map[p[1]].h)).map(p => pairRow(p, '=')).join('')}</ul></section>` : '');
+  if (jf.part === 'mix') b = `<ul class="w">${MIX.map(m => [...m].filter(c => k.map[c])).filter(m => m.length > 1 && hit(...m, ...m.map(c => k.map[c].h))).map(m => `<li>${hj(m.join(' '))}<span>${m.map(c => k.map[c].h[0]).join(', ')}</span></li>`).join('')}</ul>`;
+  if (jf.part === 'order') b = `<section><h3>필순의 기본 규칙</h3><ul class="w">${[['三', '위에서 아래로 씁니다.'], ['川', '왼쪽에서 오른쪽으로 씁니다.'], ['十', '가로획을 먼저, 세로획을 나중에 씁니다.'], ['小', '좌우가 비슷하면 가운데를 먼저 씁니다.'], ['人', '삐침을 먼저, 파임을 나중에 씁니다.'], ['中', '가운데를 꿰뚫는 획은 맨 나중에 씁니다.'], ['四', '둘러싼 모양은 바깥을 먼저, 맨 아래를 나중에 닫습니다.']].map(r => `<li>${hj(r[0])}<span>${r[1]}</span></li>`).join('')}</ul></section><section><h3>순서를 자주 묻는 획</h3><ul class="w">${k.orders.filter(o => hit(o.c, k.map[o.c].h)).map(o => `<li>${hj(o.c)}<span>${o.d}: <b>${o.n}번째</b></span></li>`).join('')}</ul></section>`;
+  const keep = document.activeElement?.id === 'find';
+  view.innerHTML = `<div class="row sp"><h2>${EXAMS[k.ex].name} ${k.lv}급 족보</h2><div class="row"><input type="text" id="find" style="width:220px;min-height:46px;font-size:17px" placeholder="한자, 뜻, 음 찾기" aria-label="족보에서 찾기" value="${esc(jf.s)}"><button data-hide aria-pressed="${jf.hide}">${jf.hide ? '뜻·음 보이기' : '뜻·음 가리기'}</button></div></div>
+  <div class="chips">${parts.map(([v, n]) => press(v, v === jf.part, n, 'data-part')).join('')}</div>${jf.part === 'han' ? '<p class="mute">외운 한자를 누르면 파랗게 표시됩니다.</p>' : ''}<div class="${jf.hide ? 'hide' : ''}">${b}</div>`;
+  if (keep) { const f = $('#find'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+}
+
+// ---------- 문제 화면
+function stemHTML(q, v, shown) {
+  const ty = typed(q);
+  let body;
+  if (q.w) body = `<canvas id="pad" data-n="${q.w.length}"></canvas><div class="row" style="margin-top:10px"><button data-clear>지우기</button></div>`;
+  else if (ty) body = `<input type="text" id="typed" autocomplete="off" aria-label="답 쓰기" placeholder="한글로 쓰세요" value="${esc(typeof v === 'string' ? v : '')}" ${shown ? 'disabled' : ''}>`;
+  else body = `<div class="opts ${q.long ? 'long' : ''}">${q.o.map((o, i) => `<button data-o="${i}" ${shown ? 'disabled' : ''} class="${shown ? i === q.a ? 'right' : i === v ? 'bad' : '' : i === v ? 'sel' : ''}" aria-pressed="${i === v}"><i>${CIRC[i]}</i>${q.hjo ? hj(o) : o}</button>`).join('')}</div>`;
+  return `<div class="ask">${ty ? q.ask2 : q.ask}</div>${how(q)}<div class="stem">${q.stem}</div>${body}`;
+}
+let padInk = null;
+function pad(old) {
+  const c = $('#pad'); if (!c) return;
+  const n = +c.dataset.n, s = Math.min(210, (view.clientWidth - 40) / n | 0), g = c.getContext('2d');
+  const base = () => { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = '#eeb4b4'; g.lineWidth = 2; g.beginPath(); for (let i = 0; i < n; i++) { const x = i * 200; g.moveTo(x + 100, 0); g.lineTo(x + 100, 200); g.moveTo(x, 100); g.lineTo(x + 200, 100); } g.stroke(); g.strokeStyle = '#d92c2c'; g.beginPath(); for (let i = 1; i < n; i++) { g.moveTo(i * 200, 0); g.lineTo(i * 200, 200); } g.stroke(); };
+  c.width = 200 * n; c.height = 200; c.style.width = s * n + 'px'; c.style.height = s + 'px'; base(); padInk = old || null;
+  if (old) { const im = new Image(); im.onload = () => g.drawImage(im, 0, 0); im.src = old; }
+  let on = false; const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * 200 / r.height]; };
+  c.onpointerdown = e => { on = true; try { c.setPointerCapture(e.pointerId); } catch (_) {} g.strokeStyle = '#151a33'; g.lineWidth = 11; g.lineCap = g.lineJoin = 'round'; g.beginPath(); const p = at(e); g.moveTo(...p); g.lineTo(p[0] + .1, p[1]); g.stroke(); };
+  c.onpointermove = e => { if (on) { g.lineTo(...at(e)); g.stroke(); } };
+  c.onpointerup = c.onpointercancel = () => { if (!on) return; on = false; padInk = c.toDataURL('image/png'); if (tab() === 'mock' && P().run) { P().run.v[P().run.i] = padInk; save(); marks(); } };
+  c.wipe = () => { base(); padInk = null; if (tab() === 'mock' && P().run) { P().run.v[P().run.i] = null; save(); marks(); } };
+}
+
+// ---------- 연습 / 오답
+const gname = g => g.replace(/^(\d)(.*)$/, '$1급$2');
+function units(k) {
+  const own = k.info.add.filter(g => g[0] === String(k.lv)), old = k.info.add.filter(g => !own.includes(g));
+  return [...own, ...old].flatMap(g => { const l = SETS[k.ex][g], c = Math.round(l.length / 10); return Array.from({ length: c }, (_, i) => ({ id: g + '-' + (i + 1), g, n: i + 1, old: old.includes(g), cs: l.slice(Math.round(i * l.length / c), Math.round((i + 1) * l.length / c)) })); });
+}
+const unitBest = () => (P().unit ||= {})[P().ex] ||= {};
+const stat = () => (P().stat ||= {})[P().ex + P().lv] ||= {};
+const count = (q, ok) => { const s = stat()[q.t] ||= [0, 0]; s[1]++; if (ok) s[0]++; };
+const pass = id => (unitBest()[id] || 0) >= 80;
+function pickUnit(k) { const u = units(k), key = k.ex + k.lv + S.who; if (jfU.key !== key) { jfU.key = key; jfU.id = (u.find(x => !pass(x.id)) || u[0]).id; } return u.find(x => x.id === jfU.id); }
+const jfU = { key: '', id: '' };
+function unitQuiz(k, u) {
+  const has = w => u.cs.some(x => w.w.includes(x.c)), seen = new Set(), ws = [];
+  for (const w of shuf(k.words.filter(has))) { const c = u.cs.find(x => w.w.includes(x.c) && !seen.has(x.c)); if (c) { seen.add(c.c); ws.push(w); } }
+  return [...shuf(u.cs).map(x => build('hun', x, k)), ...shuf([...shuf(u.cs).slice(0, 5).map(x => build('char', x, k)), ...ws.slice(0, 5).map(w => build(w.s ? 'sread' : 'read', w, k))])];
+}
+function vDrill() {
+  const k = K();
+  if (drill && drill.src !== 'wrong' && drill.key === k.ex + k.lv + S.who) return runDrill();
+  const us = units(k), u = pickUnit(k), best = unitBest(), own = us.filter(x => !x.old), fin = own.filter(x => pass(x.id)).length, st = stat();
+  const avail = Object.keys(NAMES).filter(t => pool(t, k).length >= 1), inMix = new Set(k.info.mix.map(m => m[0])); if (!avail.includes(dtype)) dtype = 'hun';
+  const lab = t => press(t, t === dtype, NAMES[t] + (st[t] ? ` ${Math.round(st[t][0] / st[t][1] * 100)}%` : ''), 'data-dt');
+  const steps = l => [...new Set(l.map(x => x.g))].map(g => `<div class="steps"><b>${gname(g)}</b><div>${l.filter(x => x.g === g).map(x => `<button data-unit="${x.id}" aria-pressed="${x.id === u.id}" class="${pass(x.id) ? 'done' : ''}" aria-label="${gname(g)} ${x.n}단계${x.id in best ? ', 최고 ' + best[x.id] + '점' : ''}">${x.n}<small>${x.id in best ? best[x.id] + '점' : '&nbsp;'}</small></button>`).join('')}</div></div>`).join('');
+  const weak = Object.entries(st).filter(([t, s]) => s[1] >= 5 && s[0] / s[1] < .8 && avail.includes(t)).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0], wn = Object.keys(wrong()).length;
+  view.innerHTML = `<section class="unit"><div class="sheet">${u.cs.map(x => `<div>${hj(x.c)}<small>${x.h[0]}</small></div>`).join('')}</div>
+  <div><h2>${gname(u.g)} ${u.n}단계, 한자 ${u.cs.length}자</h2><p>눈으로 익힌 뒤 훈음, 한자 찾기, 낱말 독음을 이어서 풉니다. 80점 이상이면 이 단계를 마칩니다.</p><div class="row"><button class="go" data-start="unit">이 단계 연습하기</button><button data-ucard>카드로 외우기</button></div>
+  <p style="margin:22px 0 6px"><b>${k.lv}급 새 한자 ${own.length}단계 중 ${fin}단계 완료</b></p><div class="bar"><i style="width:${fin / own.length * 100}%"></i></div></div></section>
+  <section><h3>단계 고르기</h3>${steps(own)}${us.some(x => x.old) ? `<h3 style="margin-top:24px">아래 급수 한자 복습</h3>${steps(us.filter(x => x.old))}` : ''}</section>
+  <section class="two"><div><h3>실전처럼 섞어 풀기</h3><p>${k.lv}급 시험의 유형을 골고루 섞은 20문제입니다. 시간 제한은 없습니다.</p><button class="go" data-start="mix">20문제 풀기</button></div>
+  <div><h3>약한 부분 연습</h3>${wn || weak ? `<p>${wn ? `틀린 문제가 ${wn}개 모였습니다. ` : ''}${weak ? `가장 약한 유형은 ${NAMES[weak[0]]}, 정답률 ${Math.round(weak[1][0] / weak[1][1] * 100)}%입니다.` : ''}</p><div class="row">${weak ? `<button class="go" data-weak="${weak[0]}">${NAMES[weak[0]]} 10문제</button>` : ''}${wn ? '<a href="#wrong">틀린 문제 다시 풀기</a>' : ''}</div>` : '<p>문제를 풀면 자주 틀리는 유형과 틀린 문제를 여기서 알려 줍니다.</p>'}</div></section>
+  <section><h3>유형별 연습</h3><div class="chips">${avail.filter(t => inMix.has(t)).map(lab).join('')}</div>${avail.some(t => !inMix.has(t)) ? `<p class="mute" style="margin-top:16px">${k.lv}급 모의시험에는 없지만 도움이 되는 유형</p><div class="chips">${avail.filter(t => !inMix.has(t)).map(lab).join('')}</div>` : ''}
+  <div class="chips">${[10, 20, 30].map(n => press(n, n === dnum, n + '문제', 'data-dn')).join('')}</div><button class="go" data-start="drill">${NAMES[dtype]} 시작</button></section><section>${typeSw()}</section>`;
+}
+const typeSw = () => `<h3>독음·훈음 답하는 방법</h3><div class="chips">${press('0', !P().type, '보기에서 고르기', 'data-ty')}${press('1', !!P().type, '직접 쓰기', 'data-ty')}</div>`;
+function runDrill() {
+  const d = drill, q = d.q[d.i];
+  if (!q) { const r = d.ok, n = d.q.length, pt = Math.round(r / n * 100), k = K(); let nx = '';
+    if (d.unit) { const b = unitBest(); b[d.unit] = Math.max(b[d.unit] || 0, pt); save(); const us = units(k), at = us.findIndex(x => x.id === d.unit), nu = us[at + 1]; nx = pt >= 80 ? nu ? `<button class="go" data-nextunit="${nu.id}">${gname(nu.g)} ${nu.n}단계로 가기</button>` : '' : '<button class="go" data-start="unit">이 단계 다시 하기</button>'; } view.innerHTML = `<div class="q"><h2>${n}문제 중 ${r}문제를 맞혔어요</h2><div class="score">${Math.round(r / n * 100)}점</div><p>${d.unit ? pt >= 80 ? '이 단계를 마쳤습니다. ' : '80점 이상이면 이 단계를 마칩니다. ' : ''}${r === n ? '모두 맞혔습니다.' : '틀린 문제는 오답 연습에서 다시 풀 수 있습니다.'}</p><div class="row">${nx}<button data-quit>다른 연습 고르기</button><a href="#home">처음으로</a>${r < n && d.src !== 'wrong' ? '<a href="#wrong">오답 연습하기</a>' : ''}</div></div>`; return; }
+  const sh = d.shown;
+  view.innerHTML = `<div class="q"><div class="row sp"><b>${d.i + 1} / ${d.q.length}</b><span>맞힌 문제 ${d.ok}</span><button data-quit>그만하기</button></div>${stemHTML(q, d.v, sh)}
+  ${sh ? `<div class="fb" aria-live="polite">${q.w && d.right === undefined ? '<b>정답과 견주어 보세요</b>' : d.right ? '<b>맞았습니다</b>' : '<b class="x">틀렸습니다</b>'}<br>${q.why}</div>` : ''}
+  <div class="dock">${sh ? q.w && d.right === undefined ? '<button class="go" data-self="1">맞게 썼어요</button><button data-self="0">틀렸어요</button>' : `<button class="go" data-next>${d.i < d.q.length - 1 ? '다음 문제 ▶' : '결과 보기 ▶'}</button>` : q.w ? '<button class="go" data-show>정답 보기</button>' : typed(q) ? '<button class="go" data-check>확인</button>' : ''}</div></div>`;
+  pad(sh ? d.ink : null); if (!sh) $('#typed')?.focus({ preventScroll: true }); else { $('.fb')?.scrollIntoView({ block: 'nearest' }); $('[data-next]')?.focus({ preventScroll: true }); }
+}
+function settle(ok) {
+  const d = drill, q = d.q[d.i]; d.shown = true; d.right = ok; if (ok) d.ok++; count(q, ok);
+  const w = wrong();
+  if (d.src === 'wrong') { const e = w[q.k]; if (e) { if (ok) { if (++e.ok >= 2) delete w[q.k]; } else { e.ok = 0; e.n++; } } save(); } else if (!ok) addWrong(q);
+  head(); runDrill();
+}
+function vWrong() {
+  const k = K(), w = Object.values(wrong()).sort((a, b) => b.n - a.n);
+  if (drill?.src === 'wrong' && drill.key === k.ex + k.lv + S.who) return runDrill();
+  view.innerHTML = `<h2>${esc(P().name)}의 ${EXAMS[k.ex].name} 오답 ${w.length}개</h2>${w.length ? `<p>다시 풀어 두 번 맞히면 목록에서 사라집니다.</p><p><button class="go" data-start="wrong">오답 다시 풀기${w.length > 20 ? ' (20문제)' : ''}</button></p><div>${w.map(e => `<div class="rev"><span>${e.q.why}</span><span class="mute">${NAMES[e.q.t]}, ${e.n}번 틀림${e.ok ? ', 한 번 더 맞히면 졸업' : ''}</span></div>`).join('')}</div>` : `<p>아직 틀린 문제가 없습니다. 연습이나 모의시험을 풀면 틀린 문제가 여기에 모입니다.</p><p><a href="#drill">유형별 연습하러 가기</a></p>`}`;
+}
+
+// ---------- 모의시험
+function vMock() {
+  const p = P(), k = K();
+  if (result && result.who === S.who && result.ex === p.ex && +result.lv === +p.lv) return vResult();
+  if (p.run) return vRun();
+  const h = p.hist.filter(x => x.ex === p.ex && +x.lv === +p.lv).slice(-8).reverse(), n = total(k);
+  view.innerHTML = `<h2>${EXAMS[k.ex].name} ${k.lv}급 모의시험</h2><div class="facts"><div><b>${n}문항</b><span>출제 문항</span></div><div><b>${k.info.min}분</b><span>시험 시간</span></div><div><b>${k.info.cut}문항</b><span>이상 맞히면 합격</span></div></div>${k.ex === 'eo' ? typeSw() + '<p class="mute">어문회 시험은 답을 직접 쓰는 시험입니다. 익숙해지면 직접 쓰기로 풀어 보세요.</p>' : ''}<h3>이렇게 풀어요</h3><ol class="guide"><li>문제마다 <b>푸는 법</b>이 적혀 있어요. 읽고 답을 고르거나 씁니다.</li><li>모르는 문제는 <b>건너뛰기</b>를 누르고, 나중에 <b>답안지</b>에서 번호를 눌러 돌아옵니다.</li><li>다 풀면 답안지에서 <b>답안 내고 채점하기</b>를 누릅니다.</li></ol><h3>보기를 고른 뒤</h3><div class="chips">${press(1, p.auto !== false, '저절로 다음 문제로', 'data-auto')}${press(0, p.auto === false, '내가 눌러서 넘기기', 'data-auto')}</div><p><button class="go big2" data-start="mock">시험 시작</button></p>
+  <div class="two" style="margin-top:36px"><div><h3>문항 구성</h3>${bars(k)}</div><div><h3>${esc(p.name)}의 시험 기록</h3>${h.length ? h.map(x => `<div class="type"><span>${esc(x.d)}</span><div class="bar"><i style="width:${x.s / x.n * 100}%"></i></div><b class="${x.s >= x.cut ? '' : 'x'}">${x.s}/${x.n}</b></div>`).join('') : '<p>아직 기록이 없습니다. 시험을 마치면 점수가 여기에 쌓입니다.</p>'}</div></div>`;
+}
+const bars = k => { const m = Math.max(...k.info.show.map(x => x[1])); return k.info.show.map(([n, c]) => `<div class="type"><span>${n}</span><div class="bar"><i style="width:${c / m * 100}%"></i></div><b>${c}</b></div>`).join(''); };
+const answered = v => v !== null && v !== undefined && v !== '';
+// ---------- 시작 화면
+function vHome() {
+  const k = K(), p = P(), u = pickUnit(k), us = units(k).filter(x => !x.old), fin = us.filter(x => pass(x.id)).length, kn = know(), left10 = u.cs.filter(x => !kn[x.c]).length, wn = Object.keys(wrong()).length, r = p.run;
+  const rec = r ? 'run' : fin === us.length ? 'mock' : left10 > u.cs.length / 2 && !(u.id in unitBest()) ? 'card' : 'unit';
+  const step = (id, attr, t, d, off) => `<button class="step ${rec === id ? 'go' : ''}" ${attr} ${off ? 'disabled' : ''}><b>${t}</b><span>${d}</span></button>`;
+  view.innerHTML = `<section class="unit home"><div><div class="sheet">${u.cs.map(x => `<div>${hj(x.c)}<small>${x.h[0]}</small></div>`).join('')}</div>
+  <p style="margin:18px 0 6px"><b>${k.lv}급 ${us.length}단계 중 ${fin}단계 완료</b></p><div class="bar"><i style="width:${fin / us.length * 100}%"></i></div></div>
+  <div><h2>${esc(p.name)}의 ${k.lv}급 공부</h2><p>노란 버튼부터 누르세요. 오늘은 ${gname(u.g)} ${u.n}단계입니다.</p>
+  ${r ? step('run', 'data-resume', '풀던 시험 이어서 풀기', `${EXAMS[r.ex].name} ${r.lv}급, ${r.q.length}문항 중 ${r.v.filter(answered).length}문항 풀었음`) : ''}
+  ${step('card', 'data-ucard', `한자 ${u.cs.length}자 외우기`, '카드를 넘기며 뜻과 음을 익혀요')}
+  ${step('unit', 'data-start="unit"', '연습 문제 풀기', '외운 한자로 20문제, 바로 정답을 알려 줘요')}
+  ${step('wrong', 'data-start="wrong"', '틀린 문제 다시 풀기', wn ? `${wn}개가 모여 있어요` : '아직 틀린 문제가 없어요', !wn)}
+  ${r ? '' : step('mock', 'data-to="mock"', '모의시험 보기', `${total(k)}문항, ${k.info.min}분. ${k.info.cut}개 맞히면 합격`)}</div></section>
+  <p class="mute">${EXAMS[k.ex].name} ${k.lv}급 기준입니다. <a href="#info">시험 일정과 기관 바꾸기</a></p>`;
+}
+// 유형별 푸는 법 [설명, 예로 든 한자, 예시]
+const HOW = {
+  pic: ['그림이 나타내는 한자를 찾아요.'], hun: ['뜻과 소리를 함께 답해요.', '天', '天 → 하늘 천'], char: ['뜻과 소리를 보고 한자를 찾아요.', '天', '하늘 천 → 天'], snd: ['뜻은 빼고 소리만 답해요.', '天', '天 → 천'],
+  read: ['한자 낱말을 소리 나는 대로 읽어요.', '父母', '父母 → 부모'], sread: ['문장을 읽고, 밑줄 친 낱말만 한글로 답해요.', '父母', '父母 → 부모'], mean: ['낱말의 뜻을 찾아요.'], word: ['뜻에 맞는 한자 낱말을 찾아요. 글자 순서도 살펴보세요.'], sword: ['밑줄 친 낱말과 같은 한자를 찾아요. 글자 순서도 살펴보세요.'],
+  ant: ['서로 반대되는 뜻을 찾아요.', '大', '大 ↔ 小'], syn: ['뜻이 비슷한 한자를 찾아요.', '海', '海 = 洋'], homo: ['소리가 같은 한자를 찾아요.', '東', '東(동) = 同(동)'], idiom: ['뜻을 읽고 빈칸에 들어갈 한자를 찾아요.'], order: ['그 획을 몇 번째로 쓰는지 찾아요.'], stroke: ['한자를 쓸 때 모두 몇 획인지 세어요.'], calc: ['셈을 한 다음, 답을 한자로 찾아요.'],
+  write: ['칸 하나에 한 글자씩 손가락이나 마우스로 써요. 채점은 나중에 정답을 보며 합니다.'] };
+const how = q => { const h = HOW[q.t]; return `<p class="how"><b>푸는 법</b> ${h[0]}${h[2] && ![...q.k.slice(q.t.length + 1)].some(c => h[2].includes(c)) ? ` 보기: <span class="hj">${h[2]}</span>` : ''}</p>`; };
+const nextText = r => r.i === r.q.length - 1 ? '답안지 보기' : answered(r.v[r.i]) ? '다음 ▶' : '건너뛰기 ▶';
+function marks() {
+  const r = P().run; if (!r) return;
+  document.querySelectorAll('.nums button').forEach((b, i) => b.className = (answered(r.v[i]) ? 'did ' : '') + (i === r.i ? 'cur' : ''));
+  const nx = $('#nx'); if (nx) { nx.textContent = nextText(r); nx.classList.toggle('go', answered(r.v[r.i])); }
+}
+const left = r => { const s = Math.max(0, Math.ceil((r.end - Date.now()) / 1000)); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
+function vRun() {
+  const r = P().run, q = r.q[r.i], did = r.v.filter(answered).length, un = r.q.length - did, n = r.q.length;
+  const top = `<div class="row sp"><b>${EXAMS[r.ex].name} ${r.lv}급</b><b>남은 시간 <span id="time">${left(r)}</span></b></div>`;
+  if (confirmEnd) {
+    view.innerHTML = `<div class="q">${top}<h2 style="margin-top:20px">${un ? `안 푼 문제가 ${un}개 있어요` : '모두 풀었어요'}</h2><p>번호를 누르면 그 문제로 갑니다. 칠해진 번호는 답을 쓴 문제입니다.</p><div class="ends">${un ? `<button class="go" data-jump="${r.v.findIndex(v => !answered(v))}">안 푼 문제 풀러 가기</button>` : ''}<button class="${un ? '' : 'go'}" data-submit>답안 내고 채점하기</button><button data-back>풀던 문제로 돌아가기</button><button data-drop>채점하지 않고 그만두기</button></div><div class="nums">${r.q.map((_, i) => `<button data-jump="${i}" aria-label="${i + 1}번, ${answered(r.v[i]) ? '풀었음' : '안 풀었음'}">${i + 1}</button>`).join('')}</div></div>`;
+    return marks();
+  }
+  view.innerHTML = `<div class="q">${top}<div class="bar" style="margin:10px 0 16px" role="img" aria-label="${n}문항 중 ${did}문항 풀었음"><i style="width:${did / n * 100}%"></i></div>
+  <div class="row"><span class="no">${r.i + 1}번</span><span class="mute">${n}문항 중 ${did}개 풀었음</span></div>${stemHTML(q, r.v[r.i], false)}
+  <div class="dock"><button data-go="-1" ${r.i ? '' : 'disabled'}>◀ 이전</button><button data-end>답안지</button><button id="nx" data-go="1"></button></div></div>`;
+  marks(); pad(typeof r.v[r.i] === 'string' ? r.v[r.i] : null); $('#typed')?.focus({ preventScroll: true });
+}
+function submit() {
+  const p = P(), r = p.run; confirmEnd = false;
+  const t = new Date(), d = `${t.getMonth() + 1}월 ${t.getDate()}일`;
+  result = { who: S.who, ex: r.ex, lv: r.lv, d, cut: pack(r.ex, r.lv).info.cut, rows: r.q.map((q, i) => ({ q, v: r.v[i], ok: q.w ? (answered(r.v[i]) ? null : false) : isRight(q, r.v[i]) })) };
+  p.run = null; result.rows.forEach(x => { if (x.ok === false) addWrong(x.q); }); finish(); draw(); scrollTo(0, 0);
+}
+function finish() { const r = result; if (r.saved || r.rows.some(x => x.ok === null)) { save(); return; } r.saved = true; r.rows.forEach(x => count(x.q, x.ok)); S.p[r.who].hist.push({ ex: r.ex, lv: r.lv, d: r.d, s: r.rows.filter(x => x.ok).length, n: r.rows.length, cut: r.cut }); save(); }
+function vResult() {
+  const r = result, s = r.rows.filter(x => x.ok).length, n = r.rows.length, wait = r.rows.filter(x => x.ok === null).length, by = {};
+  r.rows.forEach(x => { const b = by[x.q.t] ||= [0, 0]; b[1]++; if (x.ok) b[0]++; });
+  const said = x => !answered(x.v) ? '안 씀' : typeof x.v === 'number' ? (x.q.hjo ? hj(x.q.o[x.v]) : x.q.o[x.v]) : esc(x.v);
+  const wr = r.rows.map((x, i) => [x, i]);
+  view.innerHTML = `${wait ? `<section><h2>쓴 한자를 채점해 주세요</h2><p>남은 쓰기 문제 ${wait}개를 정답과 견주어 보면 점수가 나옵니다.</p>${wr.filter(([x]) => x.ok === null).map(([x, i]) => `<div class="rev"><b>${i + 1}번</b><img src="${x.v}" alt="내가 쓴 글씨"><span>${x.q.why}</span><button data-grade="${i},1">맞음</button><button data-grade="${i},0">틀림</button></div>`).join('')}</section>` : `<section class="two"><div><h2>${s >= r.cut ? '합격 점수입니다' : `합격까지 ${r.cut - s}문항 남았습니다`}</h2><div class="score">${s}<span style="font-size:.4em">/${n}</span></div><p>${EXAMS[r.ex].name} ${r.lv}급 합격 기준은 ${r.cut}문항입니다.</p><div class="row"><button class="go" data-again>새 시험 보기</button>${s < n ? '<a href="#wrong">오답 연습하기</a>' : ''}</div></div><div><h3>유형별로 맞힌 문제</h3>${Object.entries(by).map(([t, b]) => `<div class="type"><span>${NAMES[t]}</span><div class="bar"><i style="width:${b[0] / b[1] * 100}%"></i></div><b>${b[0]}/${b[1]}</b></div>`).join('')}</div></section>`}
+  <section><h3>틀린 문제</h3>${wr.filter(([x]) => x.ok === false).map(([x, i]) => `<div class="rev"><b>${i + 1}번</b><span>${x.q.why}</span><span class="x">내 답: ${x.q.w ? answered(x.v) ? '쓰기 틀림' : '안 씀' : said(x)}</span></div>`).join('') || '<p>틀린 문제가 없습니다.</p>'}</section>`;
+}
+
+// ---------- 시험 안내
+function vInfo() {
+  const row = (e, l) => { const k = pack(e, l); return `<tr><td>${l}급</td><td>${k.chars.length}자</td><td>${total(k)}문항, ${k.info.min}분</td><td>${k.info.cut}문항</td></tr>`; };
+  const tb = e => `<table><thead><tr><th>급수</th><th>배정한자</th><th>문항과 시간</th><th>합격</th></tr></thead><tbody>${[7, 6, 8].map(l => row(e, l)).join('')}</tbody></table>`;
+  view.innerHTML = `<h2>두 시험은 배우는 한자 수부터 다릅니다</h2><p>같은 6급이라도 어문회는 300자, 대한검정회는 70자입니다. 접수하기 전에 어느 기관 시험인지 꼭 확인하세요.</p>
+  <h3>공부할 시험 기관</h3><div class="chips">${['eo', 'dh'].map(e => press(e, e === P().ex, EXAMS[e].name, 'data-ex')).join('')}</div><div class="two" style="margin-top:26px"><section><h3>한국어문회 전국한자능력검정시험</h3>${tb('eo')}<p style="margin-top:12px">답을 직접 씁니다. 6급에는 7급 한자 150자 범위의 쓰기 20문항이 있습니다. 7급Ⅱ(100자)와 6급Ⅱ(225자)도 따로 있습니다.</p><h3>2027년 1월 수시시험</h3><table><tr><th>접수</th><td>1월 4일 ~ 1월 8일, 인터넷만</td></tr><tr><th>시험</th><td>1월 16일 오전 11시(제1회), 오후 2시(제2회)</td></tr><tr><th>발표</th><td>2월 5일</td></tr></table><p style="margin-top:12px">시행 급수와 정기시험 날짜는 <a href="https://www.hanja.re.kr/" target="_blank" rel="noopener">한국어문회 홈페이지</a>에서 확인하세요.</p></section>
+  <section><h3>대한검정회 한자급수자격검정</h3>${tb('dh')}<p style="margin-top:12px">모두 네 개의 보기에서 고르는 객관식입니다. 7·8급은 한 문항에 4점, 6급은 2점이고 70점 이상이면 합격입니다.</p><h3>2027년 현장시험</h3><table><thead><tr><th>회차</th><th>접수</th><th>시험</th><th>발표</th></tr></thead><tbody>${[['114회', '1.4~1.15', '2.27(토)', '3.22'], ['115회', '3.29~4.9', '5.22(토)', '6.14'], ['116회', '7.5~7.16', '8.28(토)', '9.20'], ['117회', '10.4~10.15', '11.27(토)', '12.20']].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><p style="margin-top:12px">오후 1시 40분까지 입실합니다. 실제 기출문제와 정답은 <a href="https://www.hanja.ne.kr/jupsu/jupsu07.asp" target="_blank" rel="noopener">대한검정회 기출문제 자료실</a>에 있습니다.</p></section></div>
+  <section><h3>공부하는 사람 이름 바꾸기</h3><div class="row">${S.p.map((p, i) => `<input type="text" id="name${i}" data-name="${i}" maxlength="8" style="width:170px" aria-label="${i + 1}번째 이름" value="${esc(p.name)}">`).join('')}</div></section>
+  <section><h3>자료 출처</h3><p class="mute">대한검정회: 공식 홈페이지의 급수별 신출한자 훈음표, 시험 안내, 제113회(2026.11.28) 6·7·8급 문제의 구성. 한국어문회: 어문회 배정한자표를 옮긴 공개 데이터(rycont/hanja-grade)와 위키백과의 출제 문항표. 낱말, 사자성어, 예문은 급수 한자 안에서 따로 골랐습니다. 2027년 1월 1일에 확인했으며 일정은 바뀔 수 있습니다.</p></section>`;
+}
+
+// ---------- 동작
+function start(src) {
+  const k = K(); let q; goTab({ mock: 'mock', wrong: 'wrong' }[src] || 'drill');
+  if (src === 'mock') { P().run = { ex: k.ex, lv: k.lv, i: 0, q: makeList(k.info.mix, k), end: Date.now() + k.info.min * 60000 }; P().run.v = P().run.q.map(() => null); result = null; confirmEnd = false; save(); }
+  else { const u = src === 'unit' ? pickUnit(k) : null; if (u) q = unitQuiz(k, u); else if (src === 'mix') q = shuf(makeList(k.info.mix, k)).slice(0, 20); else if (src === 'drill') q = makeList([[dtype, dnum]], k); else q = shuf(Object.values(wrong())).slice(0, 20).map(e => { const x = { ...e.q }; if (x.o && !['stroke', 'order'].includes(x.t)) { const r = x.o[x.a]; x.o = shuf(x.o); x.a = x.o.indexOf(r); } return x; }); drill = { src, unit: u?.id, key: k.ex + k.lv + S.who, q, i: 0, ok: 0, shown: false }; }
+  draw(); scrollTo(0, 0);
+}
+const acts = {
+  who: v => { S.who = +v; drill = null; confirmEnd = false; }, ex: v => { P().ex = v; drill = null; leave(); }, lv: v => { P().lv = +v; drill = null; leave(); },
+  cf: v => { card.f = v; dealCards(); }, flip: () => { card.open = !card.open; }, deal: () => dealCards(),
+  know: v => { const c = card.list[card.i]; if (+v) know()[c] = 1; else delete know()[c]; card.i++; card.open = false; },
+  mark: v => { know()[v] ? delete know()[v] : know()[v] = 1; }, hide: () => { jf.hide = !jf.hide; }, part: v => { jf.part = v; },
+  unit: v => { jfU.id = v; if (card.f === 'unit') card.key = ''; }, nextunit: v => { jfU.id = v; drill = null; },
+  dt: v => { dtype = v; }, dn: v => { dnum = +v; }, ty: v => { P().type = v === '1'; }, quit: () => { drill = null; },
+  next: () => { Object.assign(drill, { i: drill.i + 1, shown: false, v: undefined, right: undefined, ink: null }); },
+  end: () => { confirmEnd = true; }, back: () => { confirmEnd = false; }, drop: () => { P().run = null; confirmEnd = false; }, again: () => { result = null; },
+  go: v => { const r = P().run; if (r.i + +v >= r.q.length) confirmEnd = true; else r.i = Math.max(0, r.i + +v); }, jump: v => { P().run.i = +v; confirmEnd = false; }, auto: v => { P().auto = v === '1'; },
+  grade: v => { const [i, ok] = v.split(',').map(Number); result.rows[i].ok = !!ok; if (!ok) addWrong(result.rows[i].q); finish(); } };
+function move(n) { acts.go(n); save(); draw(); scrollTo(0, 0); }
+const goTab = h => { here = h; try { location.hash = h; } catch (e) {} };
+const nav = h => { confirmEnd = false; drill = null; goTab(h); draw(); scrollTo(0, 0); };
+function leave() { if (P().run && tab() === 'mock') confirmEnd = true; }
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]'); if (link) { e.preventDefault(); return nav(link.getAttribute('href').slice(1)); }
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('start' in d) return start(d.start);
+  if ('weak' in d) { dtype = d.weak; dnum = 10; return start('drill'); }
+  if ('ucard' in d) { card.f = 'unit'; card.key = ''; nav('cards'); return; }
+  if ('submit' in d) return submit();
+  if ('clear' in d) return $('#pad').wipe();
+  if ('to' in d) { nav(d.to); return; }
+  if ('resume' in d) { nav('mock'); return; }
+  if ('o' in d) { if (tab() === 'mock') { const r = P().run; const at = r.i; r.v[at] = +d.o; save(); if (P().auto !== false) setTimeout(() => { if (P().run === r && r.i === at && tab() === 'mock' && !confirmEnd) move(1); }, 350); document.querySelectorAll('.opts button').forEach((x, i) => { x.className = i === r.v[r.i] ? 'sel' : ''; x.setAttribute('aria-pressed', i === r.v[r.i]); }); marks(); } else { drill.v = +d.o; settle(+d.o === drill.q[drill.i].a); } return; }
+  if ('check' in d) return check();
+  if ('show' in d) { drill.ink = padInk; drill.shown = true; return runDrill(); }
+  if ('self' in d) return settle(d.self === '1');
+  for (const k in d) if (acts[k]) { acts[k](d[k]); save(); draw(); if (['go', 'jump', 'end', 'next', 'unit', 'nextunit'].includes(k)) scrollTo(0, 0); else if (!['mark', 'grade'].includes(k)) { const at = Object.keys(d)[0], n = document.querySelector(`[data-${at}="${d[at]}"]`); n?.focus({ preventScroll: true }); } return; }
+});
+function check() { const t = $('#typed'); if (!t || !t.value.trim()) { t?.focus(); return; } drill.v = t.value; settle(isRight(drill.q[drill.i], t.value)); }
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'find') { jf.s = t.value; if (!e.isComposing) vJokbo(); }
+  if (t.id === 'typed' && tab() === 'mock' && P().run) { P().run.v[P().run.i] = t.value.trim() || null; save(); marks(); }
+  if (t.dataset.name) { S.p[t.dataset.name].name = t.value.trim() || ['딸', '엄마'][t.dataset.name]; save(); head(); }
+});
+document.addEventListener('compositionend', e => { if (e.target.id === 'find') { jf.s = e.target.value; setTimeout(vJokbo); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'typed' && !e.isComposing) { e.preventDefault(); if (tab() === 'mock') move(1); else check(); return; }
+  if (tab() === 'mock' && P().run && !confirmEnd && e.target.tagName !== 'INPUT' && /^Arrow(Left|Right)$/.test(e.key)) { move(e.key === 'ArrowRight' ? 1 : -1); return; }
+  if (/^[1-4]$/.test(e.key) && e.target.tagName !== 'INPUT') document.querySelectorAll('.opts button')[e.key - 1]?.click();
+});
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== here) nav(h); });
+setInterval(() => { const r = P().run; if (!r || tab() !== 'mock') return; if (Date.now() >= r.end) return submit(); const t = $('#time'); if (t) { t.textContent = left(r); t.className = r.end - Date.now() < 300000 ? 'x' : ''; } }, 500);
+window.hanjaTest = { pack, makeList, words, idioms, EXAMS, pool, build, NAMES, snd, units, unitQuiz };
+draw();
+}
+</script></body></html>
