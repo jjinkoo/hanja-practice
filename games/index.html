@@ -17,6 +17,7 @@ header{background:var(--band);color:#fff}
 header .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
 #homeBtn{background:none;border:0;color:#fff;font-size:24px;font-weight:800;padding:8px 0;min-height:48px}
 header a{color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.hr{display:flex;align-items:center;gap:16px}#sndBtn{background:none;border:2px solid #ffffff80;border-radius:10px;color:#fff;font-weight:600;font-size:16px;min-height:44px;padding:4px 12px;white-space:nowrap}#sndBtn[aria-pressed=false]{opacity:.75}
 main{padding-block:24px 48px}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .btn{min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600}
@@ -99,7 +100,7 @@ main{padding-block:12px 32px}header .in{min-height:56px}.msg{min-height:82px;fon
 @media(prefers-reduced-motion:reduce){.slide,.pop{animation:none}#toast{transition:none}}
 </style></head>
 <body>
-<header><div class="in"><h1><button id="homeBtn" type="button" aria-label="게임 첫 화면으로 가기">게임</button></h1><a href="../index.html">한자 연습으로</a></div></header>
+<header><div class="in"><h1><button id="homeBtn" type="button" aria-label="게임 첫 화면으로 가기">게임</button></h1><div class="hr"><button id="sndBtn" type="button"></button><a href="../index.html">한자 연습으로</a></div></div></header>
 <main class="in" id="main"></main>
 <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
 <div id="toast" role="status"></div>

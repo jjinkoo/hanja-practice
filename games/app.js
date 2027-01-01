@@ -58,6 +58,71 @@
   const normal = o => ({ mode: 'com', level: 'easy', me: 0, form: [0, 0], rule33: true, hangul: false, ...o });
   const learned = g => ({ at: 0, done: [], ...store.get('learn-' + g) });
 
+  /* ---------- 소리: 파일 없이 그 자리에서 만든다. 게임마다 놓는 소리가 다르다 ---------- */
+  const sound = (() => {
+    // 부딪는 소리: [떨림(Hz), 크기, 잦아드는 시간(초)] 여러 개에 짧은 잡음을 섞는다
+    const HIT = {
+      janggi: { m: [[410, 0.8, 0.045], [930, 0.7, 0.03], [1720, 0.45, 0.018], [2900, 0.2, 0.008]], n: [0.5, 0.005] },   // 나무 말이 나무 판에 딱
+      chess: { m: [[290, 0.9, 0.05], [610, 0.7, 0.035], [1150, 0.3, 0.018]], n: [0.22, 0.009] },                        // 바닥에 천을 댄 말이 톡
+      omok: { m: [[520, 0.35, 0.04], [1480, 0.6, 0.022], [2650, 0.6, 0.014], [4300, 0.35, 0.007]], n: [0.55, 0.003] },   // 단단한 돌이 탁
+    };
+    // 가락: [음(Hz), 시작(초), 길이(초)]
+    const TUNE = {
+      check: [[880, 0, 0.16], [1175, 0.11, 0.3]], good: [[784, 0, 0.16], [1047, 0.1, 0.35]], no: [[247, 0, 0.13], [208, 0.12, 0.2]],
+      win: [[523, 0, 0.18], [659, 0.13, 0.18], [784, 0.26, 0.18], [1047, 0.39, 0.6]], lose: [[440, 0, 0.25], [370, 0.2, 0.25], [330, 0.4, 0.5]], draw: [[523, 0, 0.25], [523, 0.22, 0.45]],
+    };
+    const made = {}, log = [];
+    let ctx = null, out = null, on = store.get('sound') !== false;
+    function wake() {                                  // 브라우저는 한 번 누른 뒤에만 소리를 내 준다
+      if (!on) return null;
+      try {
+        if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createDynamicsCompressor(); out.connect(ctx.destination); }
+        if (ctx.state !== 'running') ctx.resume().catch(() => {});
+      } catch (e) { ctx = null; }
+      return ctx;
+    }
+    function wave(name) {
+      if (made[name]) return made[name];
+      const R = ctx.sampleRate, hit = HIT[name], tune = TUNE[name];
+      const a = new Float32Array(Math.ceil(R * (hit ? 0.35 : Math.max(...tune.map(t => t[1] + t[2])) + 0.05)));
+      if (hit) for (let i = 0; i < a.length; i++) {
+        const t = i / R; let s = (Math.random() * 2 - 1) * hit.n[0] * Math.exp(-t / hit.n[1]);
+        for (const [f, v, d] of hit.m) s += v * Math.sin(6.2832 * f * t) * Math.exp(-t / d);
+        a[i] = s * Math.min(1, t * 2500);
+      } else for (const [f, from, len] of tune) for (let i = 0, k = Math.round(from * R), n = Math.round(len * R); i < n; i++) {
+        const t = i / R; a[k + i] += (Math.sin(6.2832 * f * t) + 0.3 * Math.sin(12.5664 * f * t)) * Math.min(1, t * 150) * Math.exp(-3 * t / len) * Math.min(1, (n - i) / R * 100);
+      }
+      let top = 0; for (const s of a) top = Math.max(top, Math.abs(s));
+      for (let i = 0; i < a.length; i++) a[i] /= top;
+      const b = ctx.createBuffer(1, a.length, R); b.getChannelData(0).set(a);
+      return made[name] = b;
+    }
+    function play(name, ms, vol, rate) {
+      const c = wake(); if (!c) return;
+      const t0 = performance.now(), run = () => {
+        const late = performance.now() - t0; if (late > 700 || !on) return;       // 늦게 깨어났으면 지난 소리는 버린다
+        const s = c.createBufferSource(), g = c.createGain();
+        s.buffer = wave(name); s.playbackRate.value = rate || 1; g.gain.value = vol;
+        s.connect(g); g.connect(out); s.start(c.currentTime + Math.max(0, (ms || 0) - late) / 1000); log.push(name);
+      };
+      if (c.state === 'running') run(); else c.resume().then(run, () => {});
+    }
+    for (const ev of ['pointerup', 'click', 'keydown']) addEventListener(ev, wake, true);
+    const btn = $('#sndBtn'), label = () => { btn.textContent = on ? '소리 켜짐' : '소리 꺼짐'; btn.setAttribute('aria-pressed', on); };
+    btn.onclick = () => { on = !on; store.set('sound', on); label(); if (on) play('janggi', 0, 0.7); };
+    label();
+    return {
+      log, wave: n => wake() && wave(n),
+      tune: (name, ms) => play(name, ms, 0.35),
+      // 말이 판에 닿는 때에 맞추어 낸다. 잡을 때는 두 번 부딪는다
+      put(g, to, cap) {
+        const it = b3 && b3.items.find(t => t.i === to), ms = b3 ? it && it.a ? it.a.ms : 0 : 220, r = 0.96 + Math.random() * 0.08;
+        play(g, ms, 0.7, r); if (cap) play(g, ms + 75, 0.85, r * 0.8);
+        return ms + (cap ? 75 : 0);
+      },
+    };
+  })();
+
   // 저장된 판을 규칙대로 다시 두어 되살린다. 어긋난 수가 있으면 거기서 멈춘다.
   function revive(g) {
     const d = store.get('save-' + g);
@@ -253,10 +318,12 @@
       <button type="button" class="btn" id="prev">이전 단계</button><button type="button" class="btn" id="first">처음부터</button><button type="button" class="btn wide" id="skip">배우기 그만하고 게임하기</button></div></div></div>`;
     const keep = () => store.set('learn-' + g, L);
     const load = k => { n = k; L.at = n; keep(); st = new Learn.Step(g, n); sel = -1; note = ''; good = false; help = false; if (b3) b3.game = null; stage.cursor = -1; draw(); scrollTo(0, 0); };
-    const say = r => {
+    const say = (r, cap) => {
       note = r.msg; good = r.ok;
       if (r.done && !L.done.includes(n)) { L.done.push(n); keep(); }
       draw();
+      const at = r.ok && !st.find ? sound.put(g, st.last[1], cap) + 130 : 0;
+      if (r.done) sound.tune('good', at); else if (!r.ok) sound.tune('no');
     };
     const marks = () => {                              // 눌러야 할 곳. 문제에서는 힌트를 누르거나 두 번 틀린 뒤에만
       const d = st.d, open = help || st.miss > 1;
@@ -292,7 +359,7 @@
       if (st.find) return say(st.tapFind(i));
       if (g === 'omok') return say(pos.b[i] !== -1 || pos.forbidden(i) ? st.cant(-1) : st.move(i));
       const ms = sel >= 0 ? pos.legal().filter(m => pos.from(m) === sel && pos.to(m) === i) : [];
-      const act = m => { const r = st.move(m); sel = -1; say(r); };
+      const act = m => { const cap = pos.isCap(m), r = st.move(m); sel = -1; say(r, cap); };
       if (ms.length > 1) return pickPromo(pos, ms, 0, act);
       if (ms.length) return act(ms[0]);
       if (i === sel) { sel = -1; note = ''; return draw(); }
@@ -403,10 +470,12 @@
     render();
   }
   function commit(m) {
-    const { pos } = cur;
+    const { g, pos } = cur, cap = pos.isCap(m), to = pos.to(m);
     cur.anim = [pos.from(m), pos.to(m)]; cur.tip = null; cur.sel = cur.ghost = -1;
     pos.play(m); cur.moves.push(m); save(); render();
-    const st = pos.status();
+    const st = pos.status(), at = (to >= 0 ? sound.put(g, to, cap) : 0) + 150;
+    if (st.over) sound.tune(st.winner === null ? 'draw' : cur.opts.mode === 'two' || st.winner === cur.opts.me ? 'win' : 'lose', at + 150);
+    else if (st.check || st.bikjang) sound.tune('check', at);
     if (st.over) finish(st); else computer();
   }
   function computer() {
@@ -447,5 +516,5 @@
     if (!st0 || st0.s !== 'home') { hist('replaceState', { s: 'base' }); hist('pushState', { s: 'home' }); }
     show({ s: 'home' });
   }
-  window.GAMEAPP = { get board() { return b3; }, get stage() { return stage; } };      // 시험용
+  window.GAMEAPP = { get board() { return b3; }, get stage() { return stage; }, sound };      // 시험용
 })();
