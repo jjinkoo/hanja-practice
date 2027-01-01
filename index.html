@@ -71,6 +71,8 @@ a.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;bo
 .omr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 28px;margin-top:26px}.omr>div{display:grid;grid-template-columns:2em repeat(4,1fr);gap:6px;align-items:center}.omr>div button{min-height:46px;padding:4px;border-radius:24px}.omr [aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
 .chk{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}.chk button{min-height:78px;padding:6px 2px;line-height:1.25}.chk b{display:block;font-size:22px}.chk small{font-size:14px;font-weight:400}.chk [aria-pressed=true]{background:#c62424;border-color:#c62424;color:#fff}.sum{flex:1;align-self:center;font-size:19px}
 @media(max-width:600px){.way{grid-template-columns:minmax(0,1fr) auto}.way p{grid-column:1/-1;grid-row:2}}
+.ear{display:inline-flex;align-items:center;gap:8px;margin-top:10px}.row .ear{margin-top:0}.fb,.eg{scroll-margin:12px 0 96px}.eg{margin-top:18px;padding:16px 18px;border:2px solid var(--line);border-radius:12px}.eg p{margin:8px 0 0}.eg .line{font-size:22px;line-height:1.7}.eg .seen{font-weight:700}
+.pair2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch;margin-bottom:10px}.pair2 .step{margin:0}.keep .rev{align-items:center}.keep .rev>span:first-child{flex:1 1 200px}
 h1 a{color:inherit;text-decoration:none}#org{color:#fff;font-size:16px;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-underline-offset:4px}#org span{font-weight:800}
 .first nav,.first #lv,.first #org,.focus #org{display:none}.first header{padding-bottom:14px}.focus h1 a{pointer-events:none}
 .cheer{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;margin-bottom:40px}.cheer h2{font-size:clamp(30px,4.4vw,44px)}.cheer p{font-size:20px;margin:0}.cheer .from{text-align:right;font-weight:800;margin-top:10px}
@@ -219,11 +221,11 @@ function head() {
   $('#who').innerHTML = S.p.map((x, i) => press(i, i === S.who, esc(x.name), 'data-who')).join('');
   document.body.classList.toggle('first', tab() === 'first');
   $('#org').innerHTML = `<span>${EXAMS[p.ex].name}</span> 바꾸기`; $('#org').setAttribute('aria-label', `${EXAMS[p.ex].name}, 시험 기관 바꾸기`);
-  document.body.classList.toggle('focus', (tab() === 'mock' && !!p.run) || (!!drill && !!drill.q[drill.i]));
+  document.body.classList.toggle('focus', (tab() === 'mock' && !!p.run && !p.run.paused) || (!!drill && !!drill.q[drill.i]));
   $('#lv').innerHTML = [7, 6, 8].map(l => press(l, l === +p.lv, l + '급', 'data-lv')).join('');
   $('#nav').innerHTML = TABS.filter(t => t[0] !== 'info' && t[0] !== 'first').map(([k, n]) => `<a href="#${k}" ${k === tab() ? 'aria-current="page"' : ''}>${n}${k === 'wrong' && Object.keys(wrong()).length ? ' ' + Object.keys(wrong()).length : ''}</a>`).join('');
 }
-function draw() { const r = P().run; if (r && tab() === 'mock') { P().ex = r.ex; P().lv = r.lv; } head(); ({ first: vFirst, home: vHome, cards: vCards, jokbo: vJokbo, drill: vDrill, mock: vMock, past: vPast, wrong: vWrong, info: vInfo })[tab()](); }
+function draw() { const r = P().run; S.p.forEach(p => { if (p.run && !(p.run === r && tab() === 'mock')) hold(p.run); }); if (r && !r.paused && tab() === 'mock') { P().ex = r.ex; P().lv = r.lv; } head(); ({ first: vFirst, home: vHome, cards: vCards, jokbo: vJokbo, drill: vDrill, mock: vMock, past: vPast, wrong: vWrong, info: vInfo })[tab()](); }
 const total = k => k.info.mix.reduce((a, b) => a + b[1], 0);
 
 // ---------- 카드
@@ -240,7 +242,7 @@ function vCards() {
   const pu = pickUnit(k), chips = `<div class="chips">${press('unit', card.f === 'unit', gname(pu.g) + ' ' + pu.n + '단계', 'data-cf')}${press('new', card.f === 'new', k.lv + '급 새 한자', 'data-cf')}${press('all', card.f === 'all', '전체 ' + k.chars.length + '자', 'data-cf')}${press('un', card.f === 'un', '아직 못 외운 한자', 'data-cf')}</div>`;
   view.innerHTML = `<div class="cards">${x ? `<button class="tile" data-flip aria-label="${card.open ? '한자 ' + x.h[0] : '한자 카드, 눌러서 뜻과 음 보기'}">${hj(c)}</button>` : `<div class="tile pair">${hj('끝')}</div>`}
   <div><h2>${EXAMS[k.ex].name} ${k.lv}급, ${k.chars.length}자 중 ${done}자를 외웠어요</h2><div class="bar" role="img" aria-label="${done}자 완료"><i style="width:${done / k.chars.length * 100}%"></i></div>${chips}
-  ${x ? `<div class="ans" aria-live="polite">${card.open ? x.h.join('<br>') : '뜻과 음을 말해 보세요'}</div>${card.open ? `<p>총 ${x.n}획${ws.length ? '. ' + ws.map(w => `${hj(w.w)} ${w.r}`).join(', ') : ''}</p><div class="row"><button class="go" data-know="1">알아요</button><button data-know="0">다시 볼래요</button></div>` : `<div class="row"><button class="go" data-flip>뜻과 음 보기</button></div>`}<p class="mute" style="margin-top:16px">${card.i + 1} / ${card.list.length}장</p>`
+  ${x ? `<div class="ans" aria-live="polite">${card.open ? x.h.join('<br>') : '뜻과 음을 말해 보세요'}</div>${card.open ? `<p>총 ${x.n}획${ws.length ? '. ' + ws.map(w => `${hj(w.w)} ${w.r}`).join(', ') : ''}</p><div class="row">${ear(x.h.join(', '), '소리 듣기')}<button class="go" data-know="1">알아요</button><button data-know="0">다시 볼래요</button></div>` : `<div class="row"><button class="go" data-flip>뜻과 음 보기</button></div>`}<p class="mute" style="margin-top:16px">${card.i + 1} / ${card.list.length}장</p>${card.open ? egHTML(k, card.eg, c) + noVoice : ''}`
   : `<p class="ans">${card.list.length ? '이 묶음을 다 봤어요' : '모두 외웠어요'}</p><div class="row"><button class="go" data-deal>다시 섞어 보기</button><a href="#drill">연습하러 가기</a></div>`}</div></div>`;
 }
 
@@ -286,6 +288,81 @@ function pad(old) {
   c.wipe = () => { base(); padInk = null; if (tab() === 'mock' && P().run) { P().run.v[P().run.i] = null; save(); marks(); } };
 }
 
+// ---------- 소리와 기출형 예제
+const canSay = 'speechSynthesis' in window;
+if (canSay) speechSynthesis.getVoices();
+function say(s) {
+  if (!canSay || !s) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(s), vs = speechSynthesis.getVoices(), v = vs.find(x => /^ko/i.test(x.lang));
+  u.lang = 'ko-KR'; u.rate = .85; if (v) u.voice = v;
+  const m = $('#novoice'); if (m) m.hidden = !(vs.length && !v);
+  speechSynthesis.speak(u);
+}
+const plain = s => { const e = document.createElement('div'); e.innerHTML = s.replace(/<br>/g, ', '); return e.textContent.replace(/[\u4e00-\u9fff\uf900-\ufaff]/g, '').replace(/[↔=\/□]/g, ', ').replace(/\s+/g, ' ').trim(); };
+const allChar = ex => allChar[ex] ||= Object.fromEntries(Object.values(SETS[ex]).flat().map(x => [x.c, x]));
+const idOf = q => q.k.slice(q.t.length + 1);
+// 답을 알려 주지 않는 것만 문제로 읽어 준다
+const askSay = q => ['char', 'word', 'write', 'sword'].includes(q.t) ? plain(q.stem) : q.t === 'idiom' ? idioms.find(x => x.w === idOf(q))?.m || '' : '';
+const whySay = q => { const x = allChar(P().ex)[idOf(q)]; return q.t === 'calc' ? q.why.replace(/<[^>]+>/g, '').replace(/,.*/, '').replace(' - ', ' 빼기 ').replace(' = ', ', 답은 ') : q.t === 'order' && x ? x.h[0] + plain(q.why) : plain(q.why); };
+const ear = (s, t) => canSay && s ? `<button class="ear" data-say="${esc(s)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${t}</button>` : '';
+const sndSw = () => canSay ? `<button data-snd="${P().snd === false ? 1 : 0}" aria-pressed="${P().snd !== false}">정답 소리 ${P().snd === false ? '꺼짐' : '켜짐'}</button>` : '';
+const noVoice = '<p id="novoice" class="mute" hidden>이 기기에 한국어 목소리가 없어 소리가 나지 않을 수 있습니다. 기기 설정의 음성(TTS)에서 한국어를 추가해 주세요.</p>';
+// 대한검정회 공식 문제지에 나온 낱말: { 급수: { 회차: '낱말 낱말' } }
+const SEEN = {
+  8: { 113: '二十 六十 水門 土木 弟子 父母 父女 五月 北人', 112: '弟子 女人 二十 南門 九月 七月' },
+  7: { 113: '六十 大門 土山 上下 弟子 江北 江南 內外 外出', 112: '出入 弟子 土木 內外 外出' },
+  6: { 113: '七十 內外 男女 東門 弟子 小心 天地 玉石 水中 母女 土山 白馬 手足 人口 入口 男子 子女 女子 外出', 112: '六月 出口 內外 耳目 兄弟 弟子 姓名 靑山 先生 天下 白馬 大人 小人 大小' }
+};
+const seenIn = (ex, lv, w) => ex === 'dh' ? Object.entries(SEEN[lv] || {}).filter(([, s]) => pairs(s).includes(w)).map(([n]) => n).sort((a, b) => b - a) : [];
+function pickEg(k, id, avoid) {
+  const ok = k.words.filter(w => w.s && (id.length > 1 ? w.w === id : w.w.includes(id)) && w.w !== avoid), hit = ok.filter(w => seenIn(k.ex, k.lv, w.w).length);
+  return take(hit.length ? hit : ok, 1)[0]?.w || '';
+}
+function egHTML(k, w, c) {
+  const x = words.find(y => y.w === w), n = Object.fromEntries(perType(k)), t = x ? n.sread ? 'sread' : 'read' : 'hun', ch = allChar(k.ex)[c];
+  if (!x && !ch) return '';
+  const from = x ? seenIn(k.ex, k.lv, w) : [], full = x ? under(x, x.r) : ch.h[0];
+  return `<div class="eg"><div class="row sp"><b>시험에는 이렇게 나와요</b><span class="mute">${NAMES[t]}${n[t] ? `, ${k.lv}급 시험에 ${n[t]}문항` : ''}</span></div>
+  <p>${x ? '밑줄 친 한자어의 독음(읽는 소리)은?' : '한자의 훈과 음은?'}</p><p class="line">${x ? under(x, `<u class="hj">${x.w}</u>`) : hj(c)}</p>
+  <p><b>정답 ${x ? x.r : ch.h[0]}</b>${x ? `, ${x.m}` : ''}</p>${from.length ? `<p class="seen">이 낱말은 대한검정회 ${from.map(r => `제${r}회`).join(', ')} ${k.lv}급 문제지에 나왔습니다.</p>` : ''}${ear(full, '예제 듣기')}</div>`;
+}
+function qEg(q) {
+  const k = K(), id = idOf(q);
+  if (['idiom', 'calc'].includes(q.t)) return '';
+  const word = words.some(w => w.w === id), c = word ? id[0] : [...id].find(x => k.map[x]);
+  if (!c || !k.map[c]) return '';
+  if (q.eg === undefined) q.eg = word && !['sread', 'sword'].includes(q.t) && pickEg(k, id) || pickEg(k, c, word ? id : '');
+  return egHTML(k, q.eg, c);
+}
+
+// ---------- 풀던 연습 저장
+let ask = null;
+const saved = () => P().dr ||= {};
+const slotOf = (src, k) => `${k.ex}${k.lv}:${src === 'unit' ? pickUnit(k).id : src === 'drill' ? dtype : src}`;
+const mine = () => { const k = K(); return Object.entries(saved()).filter(([s]) => s.startsWith(`${k.ex}${k.lv}:`)).sort((a, b) => b[1].at - a[1].at); };
+const dname = d => d.src === 'unit' ? `${gname(d.unit.replace(/-\d+$/, ''))} ${d.unit.split('-').pop()}단계 연습` : { mix: '섞어 풀기', taste: '유형 골고루 풀기', wrong: '오답 다시 풀기' }[d.src] || `${NAMES[d.type]} 연습`;
+function keep() {
+  const d = drill; if (!d) return; const all = saved();
+  if (d.i >= d.q.length) { delete all[d.slot]; return; }
+  const { ink, ...rest } = d; all[d.slot] = { ...rest, at: Date.now() };
+  Object.entries(all).sort((a, b) => b[1].at - a[1].at).slice(8).forEach(([s]) => delete all[s]);
+}
+const dleft = d => `${d.q.length}문제 중 ${d.i + (d.shown ? 1 : 0)}문제 풀었음`;
+function reopen(slot, anew) {
+  const d = saved()[slot]; if (!d) return;
+  drill = { ...d, slot, key: P().ex + P().lv + S.who, ink: null };
+  if (anew) Object.assign(drill, { i: 0, ok: 0, shown: false, v: undefined, right: undefined });
+  else if (drill.shown) { if (drill.right === undefined) drill.shown = false; else Object.assign(drill, { i: drill.i + 1, shown: false, v: undefined, right: undefined }); }
+  if (d.unit) { pickUnit(K()); jfU.id = d.unit; } if (d.src === 'drill') dtype = d.type;
+  ask = null; keep(); save(); goTab(d.src === 'wrong' ? 'wrong' : 'drill'); draw(); scrollTo(0, 0);
+}
+function vAsk() {
+  const d = saved()[ask];
+  view.innerHTML = `<div class="q"><h2>풀던 연습이 저장되어 있어요</h2><p>${dname(d)}, ${dleft(d)}</p><div class="bar" style="margin-bottom:22px"><i style="width:${(d.i + (d.shown ? 1 : 0)) / d.q.length * 100}%"></i></div><div class="ends"><button class="go" data-cont="${ask}">이어서 풀기</button><button data-anew="${ask}">같은 문제로 처음부터 풀기</button><button data-fresh="${d.src}">새 문제로 풀기</button></div></div>`;
+}
+const savedList = l => l.length ? `<section class="keep"><h3>풀던 연습</h3>${l.map(([s, d]) => `<div class="rev"><span><b>${dname(d)}</b><br><span class="mute">${dleft(d)}</span></span><button class="go" data-cont="${s}">이어서</button><button data-anew="${s}">처음부터</button><button data-forget="${s}" aria-label="${dname(d)} 저장 지우기">지우기</button></div>`).join('')}</section>` : '';
+
 // ---------- 연습 / 오답
 const gname = g => g.replace(/^(\d)(.*)$/, '$1급$2');
 function units(k) {
@@ -305,20 +382,21 @@ function unitQuiz(k, u) {
 }
 function vDrill() {
   const k = K();
+  if (ask && saved()[ask]) return vAsk();
   if (drill && drill.src !== 'wrong' && drill.key === k.ex + k.lv + S.who) return runDrill();
   const us = units(k), u = pickUnit(k), best = unitBest(), own = us.filter(x => !x.old), fin = own.filter(x => pass(x.id)).length, st = stat();
   const avail = Object.keys(NAMES).filter(t => pool(t, k).length >= 1), inMix = new Set(k.info.mix.map(m => m[0])); if (!avail.includes(dtype)) dtype = 'hun';
   const lab = t => press(t, t === dtype, NAMES[t] + (st[t] ? ` ${Math.round(st[t][0] / st[t][1] * 100)}%` : ''), 'data-dt');
   const steps = l => [...new Set(l.map(x => x.g))].map(g => `<div class="steps"><b>${gname(g)}</b><div>${l.filter(x => x.g === g).map(x => `<button data-unit="${x.id}" aria-pressed="${x.id === u.id}" class="${pass(x.id) ? 'done' : ''}" aria-label="${gname(g)} ${x.n}단계${x.id in best ? ', 최고 ' + best[x.id] + '점' : ''}">${x.n}<small>${x.id in best ? best[x.id] + '점' : '&nbsp;'}</small></button>`).join('')}</div></div>`).join('');
   const weak = Object.entries(st).filter(([t, s]) => s[1] >= 5 && s[0] / s[1] < .8 && avail.includes(t)).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0], wn = Object.keys(wrong()).length;
-  view.innerHTML = `<section class="unit"><div class="sheet">${u.cs.map(x => `<div>${hj(x.c)}<small>${x.h[0]}</small></div>`).join('')}</div>
+  view.innerHTML = `${savedList(mine().filter(([, d]) => d.src !== 'wrong'))}<section class="unit"><div class="sheet">${u.cs.map(x => `<div>${hj(x.c)}<small>${x.h[0]}</small></div>`).join('')}</div>
   <div><h2>${gname(u.g)} ${u.n}단계, 한자 ${u.cs.length}자</h2><p>눈으로 익힌 뒤 훈음, 한자 찾기, 낱말 독음을 이어서 풉니다. 80점 이상이면 이 단계를 마칩니다.</p><div class="row"><button class="go" data-start="unit">이 단계 연습하기</button><button data-ucard>카드로 외우기</button></div>
   <p style="margin:22px 0 6px"><b>${k.lv}급 새 한자 ${own.length}단계 중 ${fin}단계 완료</b></p><div class="bar"><i style="width:${fin / own.length * 100}%"></i></div></div></section>
   <section><h3>단계 고르기</h3>${steps(own)}${us.some(x => x.old) ? `<h3 style="margin-top:24px">아래 급수 한자 복습</h3>${steps(us.filter(x => x.old))}` : ''}</section>
   <section class="two"><div><h3>실전처럼 섞어 풀기</h3><p>${k.lv}급 시험의 유형을 골고루 섞은 20문제입니다. 시간 제한은 없습니다.</p><button class="go" data-start="mix">20문제 풀기</button></div>
   <div><h3>약한 부분 연습</h3>${wn || weak ? `<p>${wn ? `틀린 문제가 ${wn}개 모였습니다. ` : ''}${weak ? `가장 약한 유형은 ${NAMES[weak[0]]}, 정답률 ${Math.round(weak[1][0] / weak[1][1] * 100)}%입니다.` : ''}</p><div class="row">${weak ? `<button class="go" data-weak="${weak[0]}">${NAMES[weak[0]]} 10문제</button>` : ''}${wn ? '<a href="#wrong">틀린 문제 다시 풀기</a>' : ''}</div>` : '<p>문제를 풀면 자주 틀리는 유형과 틀린 문제를 여기서 알려 줍니다.</p>'}</div></section>
   <section><h3>유형별 연습</h3><div class="chips">${avail.filter(t => inMix.has(t)).map(lab).join('')}</div>${avail.some(t => !inMix.has(t)) ? `<p class="mute" style="margin-top:16px">${k.lv}급 모의시험에는 없지만 도움이 되는 유형</p><div class="chips">${avail.filter(t => !inMix.has(t)).map(lab).join('')}</div>` : ''}
-  <div class="chips">${[10, 20, 30].map(n => press(n, n === dnum, n + '문제', 'data-dn')).join('')}</div><button class="go" data-start="drill">${NAMES[dtype]} 시작</button></section><section>${typeSw()}</section>`;
+  <div class="chips">${[10, 20, 30].map(n => press(n, n === dnum, n + '문제', 'data-dn')).join('')}</div><button class="go" data-start="drill">${NAMES[dtype]} 시작</button></section><section>${typeSw()}${canSay ? `<h3 style="margin-top:24px">답한 뒤 정답을 소리로 듣기</h3><div class="chips">${sndSw()}</div>` : ''}</section>`;
 }
 const typeSw = () => `<h3>독음·훈음 답하는 방법</h3><div class="chips">${press('0', !P().type, '보기에서 고르기', 'data-ty')}${press('1', !!P().type, '직접 쓰기', 'data-ty')}</div>`;
 function runDrill() {
@@ -326,30 +404,31 @@ function runDrill() {
   if (!q) { const r = d.ok, n = d.q.length, pt = Math.round(r / n * 100), k = K(); let nx = '';
     if (d.unit) { const b = unitBest(); b[d.unit] = Math.max(b[d.unit] || 0, pt); save(); const us = units(k), at = us.findIndex(x => x.id === d.unit), nu = us[at + 1]; nx = pt >= 80 ? nu ? `<button class="go" data-nextunit="${nu.id}">${gname(nu.g)} ${nu.n}단계로 가기</button>` : '' : '<button class="go" data-start="unit">이 단계 다시 하기</button>'; } view.innerHTML = `<div class="q"><h2>${n}문제 중 ${r}문제를 맞혔어요</h2><div class="score">${Math.round(r / n * 100)}점</div><p>${d.unit ? pt >= 80 ? '이 단계를 마쳤습니다. ' : '80점 이상이면 이 단계를 마칩니다. ' : ''}${r === n ? '모두 맞혔습니다.' : '틀린 문제는 오답 연습에서 다시 풀 수 있습니다.'}</p><div class="row">${nx}<button data-quit>다른 연습 고르기</button><a href="#home">처음으로</a>${r < n && d.src !== 'wrong' ? '<a href="#wrong">오답 연습하기</a>' : ''}</div></div>`; return; }
   const sh = d.shown;
-  view.innerHTML = `<div class="q"><div class="row sp"><b>${d.i + 1} / ${d.q.length}</b><span>맞힌 문제 ${d.ok}</span><button data-quit>그만하기</button></div>${stemHTML(q, d.v, sh)}
-  ${sh ? `<div class="fb" aria-live="polite">${q.w && d.right === undefined ? '<b>정답과 견주어 보세요</b>' : d.right ? '<b>맞았습니다</b>' : '<b class="x">틀렸습니다</b>'}<br>${q.why}</div>` : ''}
+  view.innerHTML = `<div class="q"><div class="row sp"><b>${d.i + 1} / ${d.q.length}</b><span>맞힌 문제 ${d.ok}</span><button data-quit>저장하고 나가기</button></div>${stemHTML(q, d.v, sh)}${sh ? '' : ear(askSay(q), '문제 듣기')}
+  ${sh ? `<div class="fb" aria-live="polite">${q.w && d.right === undefined ? '<b>정답과 견주어 보세요</b>' : d.right ? '<b>맞았습니다</b>' : '<b class="x">틀렸습니다</b>'}<br>${q.why}<div class="row" style="margin-top:10px">${ear(whySay(q), '정답 듣기')}${sndSw()}</div></div>${qEg(q)}${noVoice}` : ''}
   <div class="dock">${sh ? q.w && d.right === undefined ? '<button class="go" data-self="1">맞게 썼어요</button><button data-self="0">틀렸어요</button>' : `<button class="go" data-next>${d.i < d.q.length - 1 ? '다음 문제 ▶' : '결과 보기 ▶'}</button>` : q.w ? '<button class="go" data-show>정답 보기</button>' : typed(q) ? '<button class="go" data-check>확인</button>' : ''}</div></div>`;
-  pad(sh ? d.ink : null); if (!sh) $('#typed')?.focus({ preventScroll: true }); else { $('.fb')?.scrollIntoView({ block: 'nearest' }); $('[data-next]')?.focus({ preventScroll: true }); }
+  pad(sh ? d.ink : null); if (!sh) $('#typed')?.focus({ preventScroll: true }); else { $('.eg')?.scrollIntoView({ block: 'nearest' }); $('.fb')?.scrollIntoView({ block: 'nearest' }); $('[data-next]')?.focus({ preventScroll: true }); }
 }
 function settle(ok) {
   const d = drill, q = d.q[d.i]; d.shown = true; d.right = ok; if (ok) d.ok++; count(q, ok);
   const w = wrong();
   if (d.src === 'wrong') { const e = w[q.k]; if (e) { if (ok) { if (++e.ok >= 2) delete w[q.k]; } else { e.ok = 0; e.n++; } } save(); } else if (!ok) addWrong(q);
-  head(); runDrill();
+  head(); runDrill(); keep(); save(); if (P().snd !== false) say(whySay(q));
 }
 function vWrong() {
   const k = K(), w = Object.values(wrong()).sort((a, b) => b.n - a.n);
+  if (ask && saved()[ask]) return vAsk();
   if (drill?.src === 'wrong' && drill.key === k.ex + k.lv + S.who) return runDrill();
-  view.innerHTML = `<h2>${esc(P().name)}의 ${EXAMS[k.ex].name} 오답 ${w.length}개</h2>${w.length ? `<p>다시 풀어 두 번 맞히면 목록에서 사라집니다.</p><p><button class="go" data-start="wrong">오답 다시 풀기${w.length > 20 ? ' (20문제)' : ''}</button></p><div>${w.map(e => `<div class="rev"><span>${e.q.why}</span><span class="mute">${NAMES[e.q.t]}, ${e.n}번 틀림${e.ok ? ', 한 번 더 맞히면 졸업' : ''}</span></div>`).join('')}</div>` : `<p>아직 틀린 문제가 없습니다. 연습이나 모의시험을 풀면 틀린 문제가 여기에 모입니다.</p><p><a href="#drill">유형별 연습하러 가기</a></p>`}`;
+  view.innerHTML = `<h2>${esc(P().name)}의 ${EXAMS[k.ex].name} 오답 ${w.length}개</h2>${savedList(mine().filter(([, d]) => d.src === 'wrong'))}${w.length ? `<p>다시 풀어 두 번 맞히면 목록에서 사라집니다.</p><p><button class="go" data-start="wrong">오답 다시 풀기${w.length > 20 ? ' (20문제)' : ''}</button></p><div>${w.map(e => `<div class="rev"><span>${e.q.why}</span><span class="mute">${NAMES[e.q.t]}, ${e.n}번 틀림${e.ok ? ', 한 번 더 맞히면 졸업' : ''}</span></div>`).join('')}</div>` : `<p>아직 틀린 문제가 없습니다. 연습이나 모의시험을 풀면 틀린 문제가 여기에 모입니다.</p><p><a href="#drill">유형별 연습하러 가기</a></p>`}`;
 }
 
 // ---------- 모의시험
 function vMock() {
   const p = P(), k = K();
   if (result && result.who === S.who && result.ex === p.ex && +result.lv === +p.lv) return vResult();
-  if (p.run) return vRun();
+  if (p.run) return p.run.paused ? vPaused() : vRun();
   const h = p.hist.filter(x => x.ex === p.ex && +x.lv === +p.lv).slice(-8).reverse(), n = total(k);
-  view.innerHTML = `<h2>${EXAMS[k.ex].name} ${k.lv}급 모의시험</h2><div class="facts"><div><b>${n}문항</b><span>출제 문항</span></div><div><b>${k.info.min}분</b><span>시험 시간</span></div><div><b>${k.info.cut}문항</b><span>이상 맞히면 합격</span></div></div>${k.ex === 'eo' ? typeSw() + '<p class="mute">어문회 시험은 답을 직접 쓰는 시험입니다. 익숙해지면 직접 쓰기로 풀어 보세요.</p>' : ''}<h3>이렇게 풀어요</h3><ol class="guide"><li>문제마다 <b>푸는 법</b>이 적혀 있어요. 읽고 답을 고르거나 씁니다.</li><li>모르는 문제는 <b>건너뛰기</b>를 누르고, 나중에 <b>답안지</b>에서 번호를 눌러 돌아옵니다.</li><li>다 풀면 답안지에서 <b>답안 내고 채점하기</b>를 누릅니다.</li></ol><h3>보기를 고른 뒤</h3><div class="chips">${press(1, p.auto !== false, '저절로 다음 문제로', 'data-auto')}${press(0, p.auto === false, '내가 눌러서 넘기기', 'data-auto')}</div><p><button class="go big2" data-start="mock">시험 시작</button></p>
+  view.innerHTML = `<h2>${EXAMS[k.ex].name} ${k.lv}급 모의시험</h2><div class="facts"><div><b>${n}문항</b><span>출제 문항</span></div><div><b>${k.info.min}분</b><span>시험 시간</span></div><div><b>${k.info.cut}문항</b><span>이상 맞히면 합격</span></div></div>${k.ex === 'eo' ? typeSw() + '<p class="mute">어문회 시험은 답을 직접 쓰는 시험입니다. 익숙해지면 직접 쓰기로 풀어 보세요.</p>' : ''}<h3>이렇게 풀어요</h3><ol class="guide"><li>문제마다 <b>푸는 법</b>이 적혀 있어요. 읽고 답을 고르거나 씁니다.</li><li>모르는 문제는 <b>건너뛰기</b>를 누르고, 나중에 <b>답안지</b>에서 번호를 눌러 돌아옵니다.</li><li>다 풀면 답안지에서 <b>답안 내고 채점하기</b>를 누릅니다.</li><li>쉬고 싶으면 <b>저장하고 나가기</b>를 누르세요. 답과 남은 시간이 저장됩니다.</li></ol><h3>보기를 고른 뒤</h3><div class="chips">${press(1, p.auto !== false, '저절로 다음 문제로', 'data-auto')}${press(0, p.auto === false, '내가 눌러서 넘기기', 'data-auto')}</div><p><button class="go big2" data-start="mock">시험 시작</button></p>
   <div class="two" style="margin-top:36px"><div><h3>문항 구성</h3>${bars(k)}</div><div><h3>${esc(p.name)}의 시험 기록</h3>${h.length ? h.map(x => `<div class="type"><span>${esc(x.d)}</span><div class="bar"><i style="width:${x.s / x.n * 100}%"></i></div><b class="${x.s >= x.cut ? '' : 'x'}">${x.s}/${x.n}</b></div>`).join('') : '<p>아직 기록이 없습니다. 시험을 마치면 점수가 여기에 쌓입니다.</p>'}</div></div>`;
 }
 const bars = k => { const m = Math.max(...k.info.show.map(x => x[1])); return k.info.show.map(([n, c]) => `<div class="type"><span>${n}</span><div class="bar"><i style="width:${c / m * 100}%"></i></div><b>${c}</b></div>`).join(''); };
@@ -398,12 +477,13 @@ function vOmr(m, k) {
 // ---------- 시작 화면
 function vHome() {
   const k = K(), p = P(), u = pickUnit(k), us = units(k).filter(x => !x.old), fin = us.filter(x => pass(x.id)).length, kn = know(), left10 = u.cs.filter(x => !kn[x.c]).length, wn = Object.keys(wrong()).length, r = p.run;
-  const rec = r ? 'run' : fin === us.length ? 'mock' : left10 > u.cs.length / 2 && !(u.id in unitBest()) ? 'card' : 'unit';
+  const sv = mine()[0], rec = r ? 'run' : sv ? 'keep' : fin === us.length ? 'mock' : left10 > u.cs.length / 2 && !(u.id in unitBest()) ? 'card' : 'unit';
   const step = (id, attr, t, d, off) => `<button class="step ${rec === id ? 'go' : ''}" ${attr} ${off ? 'disabled' : ''}><b>${t}</b><span>${d}</span></button>`;
   view.innerHTML = `<section class="unit home"><div><div class="sheet">${u.cs.map(x => `<div>${hj(x.c)}<small>${x.h[0]}</small></div>`).join('')}</div>
   <p style="margin:18px 0 6px"><b>${k.lv}급 ${us.length}단계 중 ${fin}단계 완료</b></p><div class="bar"><i style="width:${fin / us.length * 100}%"></i></div></div>
   <div><h2>${esc(p.name)}의 ${k.lv}급 공부</h2><p>노란 버튼부터 누르세요. 오늘은 ${gname(u.g)} ${u.n}단계입니다.</p>
-  ${r ? step('run', 'data-resume', '풀던 시험 이어서 풀기', `${EXAMS[r.ex].name} ${r.lv}급, ${r.q.length}문항 중 ${r.v.filter(answered).length}문항 풀었음`) : ''}
+  ${sv ? `<div class="pair2">${step('keep', `data-cont="${sv[0]}"`, '풀던 연습 이어서 풀기', `${dname(sv[1])}, ${dleft(sv[1])}`)}<button data-anew="${sv[0]}">처음부터</button></div>` : ''}
+  ${r ? '<div class="pair2">' + step('run', 'data-resume', '풀던 시험 이어서 풀기', `${EXAMS[r.ex].name} ${r.lv}급, ${r.q.length}문항 중 ${r.v.filter(answered).length}문항 풀었음`) + '<button data-redo>처음부터</button></div>' : ''}
   ${step('card', 'data-ucard', `한자 ${u.cs.length}자 외우기`, '카드를 넘기며 뜻과 음을 익혀요')}
   ${step('unit', 'data-start="unit"', '연습 문제 풀기', '외운 한자로 20문제, 바로 정답을 알려 줘요')}
   ${step('wrong', 'data-start="wrong"', '틀린 문제 다시 풀기', wn ? `${wn}개가 모여 있어요` : '아직 틀린 문제가 없어요', !wn)}
@@ -424,10 +504,22 @@ function marks() {
   document.querySelectorAll('.nums button').forEach((b, i) => b.className = (answered(r.v[i]) ? 'did ' : '') + (i === r.i ? 'cur' : ''));
   const nx = $('#nx'); if (nx) { nx.textContent = nextText(r); nx.classList.toggle('go', answered(r.v[r.i])); }
 }
+// 나갔다 오는 동안에는 남은 시간을 멈춘다
+const rest = r => Math.max(0, r.end - Date.now());
+function hold(r) { if (r && !r.paused) { r.rem = rest(r); r.paused = true; save(); } }
+function unhold(anew) {
+  const r = P().run; if (!r) return;
+  if (anew) { r.v = r.q.map(() => null); r.i = 0; r.rem = pack(r.ex, r.lv).info.min * 60000; }
+  r.end = Date.now() + r.rem; r.paused = false; confirmEnd = false; result = null; save();
+}
+function vPaused() {
+  const r = P().run, did = r.v.filter(answered).length, s = Math.ceil(r.rem / 1000);
+  view.innerHTML = `<div class="q"><h2>풀던 시험이 저장되어 있어요</h2><p>${EXAMS[r.ex].name} ${r.lv}급, ${r.q.length}문항 중 ${did}문항 풀었음. 남은 시간 ${s / 60 | 0}분 ${s % 60}초</p><div class="bar" style="margin-bottom:22px"><i style="width:${did / r.q.length * 100}%"></i></div><div class="ends"><button class="go" data-resume>이어서 풀기</button><button data-redo>같은 문제로 처음부터 풀기</button><button data-drop>저장된 시험 지우고 새로 고르기</button></div><p class="mute" style="margin-top:16px">쉬는 동안에는 시험 시간이 흐르지 않습니다.</p></div>`;
+}
 const left = r => { const s = Math.max(0, Math.ceil((r.end - Date.now()) / 1000)); return `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; };
 function vRun() {
   const r = P().run, q = r.q[r.i], did = r.v.filter(answered).length, un = r.q.length - did, n = r.q.length;
-  const top = `<div class="row sp"><b>${EXAMS[r.ex].name} ${r.lv}급</b><b>남은 시간 <span id="time">${left(r)}</span></b></div>`;
+  const top = `<div class="row sp"><b>${EXAMS[r.ex].name} ${r.lv}급</b><b>남은 시간 <span id="time">${left(r)}</span></b><button data-pause>저장하고 나가기</button></div>`;
   if (confirmEnd) {
     view.innerHTML = `<div class="q">${top}<h2 style="margin-top:20px">${un ? `안 푼 문제가 ${un}개 있어요` : '모두 풀었어요'}</h2><p>번호를 누르면 그 문제로 갑니다. 칠해진 번호는 답을 쓴 문제입니다.</p><div class="ends">${un ? `<button class="go" data-jump="${r.v.findIndex(v => !answered(v))}">안 푼 문제 풀러 가기</button>` : ''}<button class="${un ? '' : 'go'}" data-submit>답안 내고 채점하기</button><button data-back>풀던 문제로 돌아가기</button><button data-drop>채점하지 않고 그만두기</button></div><div class="nums">${r.q.map((_, i) => `<button data-jump="${i}" aria-label="${i + 1}번, ${answered(r.v[i]) ? '풀었음' : '안 풀었음'}">${i + 1}</button>`).join('')}</div></div>`;
     return marks();
@@ -465,15 +557,18 @@ function vInfo() {
 }
 
 // ---------- 동작
-function start(src) {
-  const k = K(); let q; goTab({ mock: 'mock', wrong: 'wrong' }[src] || 'drill');
+function start(src, o = {}) {
+  const k = K(); let q; const slot = slotOf(src, k); drill = null; ask = null;
+  if (src !== 'mock' && !o.fresh && saved()[slot]) ask = slot;
+  goTab({ mock: 'mock', wrong: 'wrong' }[src] || 'drill');
+  if (ask) { draw(); scrollTo(0, 0); return; }
   if (src === 'mock') { P().run = { ex: k.ex, lv: k.lv, i: 0, q: makeList(k.info.mix, k), end: Date.now() + k.info.min * 60000 }; P().run.v = P().run.q.map(() => null); result = null; confirmEnd = false; save(); }
-  else { const u = src === 'unit' ? pickUnit(k) : null; if (u) q = unitQuiz(k, u); else if (src === 'mix') q = shuf(makeList(k.info.mix, k)).slice(0, 20); else if (src === 'taste') q = makeList(tasteMix(k), k); else if (src === 'drill') q = makeList([[dtype, dnum]], k); else q = shuf(Object.values(wrong())).slice(0, 20).map(e => { const x = { ...e.q }; if (x.o && !['stroke', 'order'].includes(x.t)) { const r = x.o[x.a]; x.o = shuf(x.o); x.a = x.o.indexOf(r); } return x; }); drill = { src, unit: u?.id, key: k.ex + k.lv + S.who, q, i: 0, ok: 0, shown: false }; }
+  else { const u = src === 'unit' ? pickUnit(k) : null; if (u) q = unitQuiz(k, u); else if (src === 'mix') q = shuf(makeList(k.info.mix, k)).slice(0, 20); else if (src === 'taste') q = makeList(tasteMix(k), k); else if (src === 'drill') q = makeList([[dtype, dnum]], k); else q = shuf(Object.values(wrong())).slice(0, 20).map(e => { const x = { ...e.q }; if (x.o && !['stroke', 'order'].includes(x.t)) { const r = x.o[x.a]; x.o = shuf(x.o); x.a = x.o.indexOf(r); } return x; }); drill = { src, slot, type: src === 'drill' ? dtype : undefined, from: o.from, unit: u?.id, key: k.ex + k.lv + S.who, q, i: 0, ok: 0, shown: false }; }
   draw(); scrollTo(0, 0);
 }
 const acts = {
-  who: v => { S.who = +v; drill = null; confirmEnd = false; }, ex: v => { P().ex = v; drill = null; leave(); }, lv: v => { P().lv = +v; drill = null; leave(); },
-  cf: v => { card.f = v; dealCards(); }, flip: () => { card.open = !card.open; }, deal: () => dealCards(),
+  who: v => { S.who = +v; drill = null; ask = null; confirmEnd = false; }, ex: v => { P().ex = v; drill = null; ask = null; leave(); }, lv: v => { P().lv = +v; drill = null; ask = null; leave(); },
+  cf: v => { card.f = v; dealCards(); }, flip: () => { card.open = !card.open; if (card.open) { const k = K(), c = card.list[card.i]; card.eg = pickEg(k, c); if (P().snd !== false) say(k.map[c].h.join(', ')); } }, deal: () => dealCards(),
   know: v => { const c = card.list[card.i]; if (+v) know()[c] = 1; else delete know()[c]; card.i++; card.open = false; },
   mark: v => { know()[v] ? delete know()[v] : know()[v] = 1; }, hide: () => { jf.hide = !jf.hide; }, part: v => { jf.part = v; },
   unit: v => { jfU.id = v; if (card.f === 'unit') card.key = ''; }, nextunit: v => { jfU.id = v; drill = null; },
@@ -483,31 +578,36 @@ const acts = {
   omrcheck: () => { const m = P().omr; m.check = true; m.bad = [...new Set([...m.bad, ...m.v.flatMap((v, i) => v === null ? [i] : [])])]; },
   bad: v => { const m = P().omr, i = +v; m.bad = m.bad.includes(i) ? m.bad.filter(x => x !== i) : [...m.bad, i]; },
   omrsave: () => { const p = P(), m = p.omr, n = m.v.length, t = new Date(); p.hist.push({ ex: m.ex, lv: m.lv, no: m.no, d: `${t.getMonth() + 1}월 ${t.getDate()}일 기출`, s: n - m.bad.length, n, cut: K().info.cut }); p.omr = null; },
-  next: () => { Object.assign(drill, { i: drill.i + 1, shown: false, v: undefined, right: undefined, ink: null }); },
+  next: () => { Object.assign(drill, { i: drill.i + 1, shown: false, v: undefined, right: undefined, ink: null }); keep(); },
+  snd: v => { P().snd = v === '1'; if (v === '0' && canSay) speechSynthesis.cancel(); }, forget: v => { delete saved()[v]; }, pause: () => { hold(P().run); },
   end: () => { confirmEnd = true; }, back: () => { confirmEnd = false; }, drop: () => { P().run = null; confirmEnd = false; }, again: () => { result = null; },
   go: v => { const r = P().run; if (r.i + +v >= r.q.length) confirmEnd = true; else r.i = Math.max(0, r.i + +v); }, jump: v => { P().run.i = +v; confirmEnd = false; }, auto: v => { P().auto = v === '1'; },
   grade: v => { const [i, ok] = v.split(',').map(Number); result.rows[i].ok = !!ok; if (!ok) addWrong(result.rows[i].q); finish(); } };
 function move(n) { acts.go(n); save(); draw(); scrollTo(0, 0); }
 const goTab = h => { here = h; try { location.hash = h; } catch (e) {} };
-const nav = h => { confirmEnd = false; drill = null; goTab(h); draw(); scrollTo(0, 0); };
-function leave() { if (P().run && tab() === 'mock') confirmEnd = true; }
+const nav = h => { confirmEnd = false; drill = null; ask = null; if (canSay) speechSynthesis.cancel(); goTab(h); draw(); scrollTo(0, 0); };
+function leave() { if (P().run && !P().run.paused && tab() === 'mock') confirmEnd = true; }
 document.addEventListener('click', e => {
   const link = e.target.closest('a[href^="#"]'); if (link) { e.preventDefault(); return nav(link.getAttribute('href').slice(1)); }
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if ('start' in d) return start(d.start);
   if ('weak' in d) { dtype = d.weak; dnum = 10; return start('drill'); }
-  if ('ptype' in d || 'taste' in d) { if (d.ptype) { dtype = d.ptype; dnum = 10; } start(d.ptype ? 'drill' : 'taste'); drill.from = 'past'; return; }
+  if ('ptype' in d || 'taste' in d) { if (d.ptype) { dtype = d.ptype; dnum = 10; } start(d.ptype ? 'drill' : 'taste', { from: 'past' }); return; }
+  if ('say' in d) return say(d.say);
+  if ('cont' in d) return reopen(d.cont); if ('anew' in d) return reopen(d.anew, true);
+  if ('fresh' in d) { const x = saved()[ask]; if (x.unit) { pickUnit(K()); jfU.id = x.unit; } if (x.type) { dtype = x.type; if ([10, 20, 30].includes(x.q.length)) dnum = x.q.length; } return start(x.src, { fresh: true, from: x.from }); }
+  if ('redo' in d) { unhold(true); nav('mock'); return; }
   if ('ucard' in d) { card.f = 'unit'; card.key = ''; nav('cards'); return; }
   if ('submit' in d) return submit();
   if ('clear' in d) return $('#pad').wipe();
   if ('enter' in d) { P().ex = d.enter; card.key = ''; save(); nav('home'); return; }
   if ('to' in d) { nav(d.to); return; }
-  if ('resume' in d) { nav('mock'); return; }
+  if ('resume' in d) { unhold(); nav('mock'); return; }
   if ('o' in d) { if (tab() === 'mock') { const r = P().run; const at = r.i; r.v[at] = +d.o; save(); if (P().auto !== false) setTimeout(() => { if (P().run === r && r.i === at && tab() === 'mock' && !confirmEnd) move(1); }, 350); document.querySelectorAll('.opts button').forEach((x, i) => { x.className = i === r.v[r.i] ? 'sel' : ''; x.setAttribute('aria-pressed', i === r.v[r.i]); }); marks(); } else { drill.v = +d.o; settle(+d.o === drill.q[drill.i].a); } return; }
   if ('check' in d) return check();
   if ('show' in d) { drill.ink = padInk; drill.shown = true; return runDrill(); }
   if ('self' in d) return settle(d.self === '1');
-  for (const k in d) if (acts[k]) { acts[k](d[k]); save(); draw(); if (['go', 'jump', 'end', 'next', 'unit', 'nextunit', 'quit', 'paper', 'omrcheck', 'omrback', 'omrdrop', 'omrsave'].includes(k)) scrollTo(0, 0); else if (!['mark', 'grade'].includes(k)) { const at = Object.keys(d)[0], n = document.querySelector(`[data-${at}="${d[at]}"]`); n?.focus({ preventScroll: true }); } return; }
+  for (const k in d) if (acts[k]) { acts[k](d[k]); save(); draw(); if (['go', 'jump', 'end', 'next', 'unit', 'nextunit', 'quit', 'pause', 'drop', 'paper', 'omrcheck', 'omrback', 'omrdrop', 'omrsave'].includes(k)) scrollTo(0, 0); else if (!['mark', 'grade'].includes(k)) { const at = Object.keys(d)[0], n = document.querySelector(`[data-${at}="${d[at]}"]`); n?.focus({ preventScroll: true }); } return; }
 });
 function check() { const t = $('#typed'); if (!t || !t.value.trim()) { t?.focus(); return; } drill.v = t.value; settle(isRight(drill.q[drill.i], t.value)); }
 document.addEventListener('input', e => {
@@ -519,11 +619,15 @@ document.addEventListener('input', e => {
 document.addEventListener('compositionend', e => { if (e.target.id === 'find') { jf.s = e.target.value; setTimeout(vJokbo); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'typed' && !e.isComposing) { e.preventDefault(); if (tab() === 'mock') move(1); else check(); return; }
-  if (tab() === 'mock' && P().run && !confirmEnd && e.target.tagName !== 'INPUT' && /^Arrow(Left|Right)$/.test(e.key)) { move(e.key === 'ArrowRight' ? 1 : -1); return; }
+  if (tab() === 'mock' && P().run && !P().run.paused && !confirmEnd && e.target.tagName !== 'INPUT' && /^Arrow(Left|Right)$/.test(e.key)) { move(e.key === 'ArrowRight' ? 1 : -1); return; }
   if (/^[1-4]$/.test(e.key) && e.target.tagName !== 'INPUT') document.querySelectorAll('.opts button')[e.key - 1]?.click();
 });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== here) nav(h); });
-setInterval(() => { const r = P().run; if (!r || tab() !== 'mock') return; if (Date.now() >= r.end) return submit(); const t = $('#time'); if (t) { t.textContent = left(r); t.className = r.end - Date.now() < 300000 ? 'x' : ''; } }, 500);
+let ticks = 0;
+addEventListener('pagehide', () => { const r = P().run; if (r && !r.paused) { r.rem = rest(r); save(); } });
+setInterval(() => { const r = P().run; if (!r || r.paused || tab() !== 'mock') return; r.rem = rest(r); if (++ticks % 10 === 0) save(); if (Date.now() >= r.end) return submit(); const t = $('#time'); if (t) { t.textContent = left(r); t.className = r.end - Date.now() < 300000 ? 'x' : ''; } }, 500);
+// 다시 열면 풀던 시험은 멈춘 상태로 시작한다
+S.p.forEach(p => { const r = p.run; if (r) { if (r.rem === undefined) r.rem = Math.max(rest(r), 300000); r.paused = true; } });
 window.hanjaTest = { pack, makeList, words, idioms, EXAMS, pool, build, NAMES, snd, units, unitQuiz };
 draw();
 }
