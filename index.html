@@ -71,7 +71,7 @@ a.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;bo
 .omr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 28px;margin-top:26px}.omr>div{display:grid;grid-template-columns:2em repeat(4,1fr);gap:6px;align-items:center}.omr>div button{min-height:46px;padding:4px;border-radius:24px}.omr [aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
 .chk{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}.chk button{min-height:78px;padding:6px 2px;line-height:1.25}.chk b{display:block;font-size:22px}.chk small{font-size:14px;font-weight:400}.chk [aria-pressed=true]{background:#c62424;border-color:#c62424;color:#fff}.sum{flex:1;align-self:center;font-size:19px}
 @media(max-width:600px){.way{grid-template-columns:minmax(0,1fr) auto}.way p{grid-column:1/-1;grid-row:2}}
-.ear{display:inline-flex;align-items:center;gap:8px;margin-top:10px}.row .ear{margin-top:0}.fb,.eg{scroll-margin:12px 0 96px}.eg{margin-top:18px;padding:16px 18px;border:2px solid var(--line);border-radius:12px}.eg p{margin:8px 0 0}.eg .line{font-size:22px;line-height:1.7}.eg .seen{font-weight:700}
+.whys{margin:10px 0 4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;line-height:1.6}.whys dt{font-weight:800;white-space:nowrap}.whys dd{margin:0}.whys .hj{font-size:1.15em}.rev .whys,.rev details{flex:1 1 100%}.rev summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.term{text-decoration:underline dotted 2px;text-underline-offset:5px;text-decoration-color:#7f8cd0;cursor:help;border-radius:3px}button .term{cursor:inherit}#tip{position:fixed;z-index:50;display:flex;gap:14px;align-items:center;width:max-content;max-width:min(340px,calc(100vw - 20px));padding:14px 16px;background:#fff;color:#151a33;border:2px solid #2238a6;border-radius:12px;box-shadow:0 8px 28px #0005;font-size:17px;line-height:1.55;pointer-events:none}#tip[hidden]{display:none}#tip p{margin:2px 0 0}#tip b{font-size:19px;color:#2238a6}#tip svg{flex:none;fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;background:#f5f6fc;border-radius:8px}.app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;margin-top:28px;padding:18px 22px;border:2px solid var(--line);border-radius:14px}.app h3,.app p{margin:0}.app .guide{grid-column:1/-1;margin:4px 0 0}@media(max-width:600px){.app{grid-template-columns:minmax(0,1fr)}.app .btn{justify-content:center}}.ear{display:inline-flex;align-items:center;gap:8px;margin-top:10px}.row .ear{margin-top:0}.fb,.eg{scroll-margin:12px 0 96px}.eg{margin-top:18px;padding:16px 18px;border:2px solid var(--line);border-radius:12px}.eg p{margin:8px 0 0}.eg .line{font-size:22px;line-height:1.7}.eg .seen{font-weight:700}
 .pair2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch;margin-bottom:10px}.pair2 .step{margin:0}.keep .rev{align-items:center}.keep .rev>span:first-child{flex:1 1 200px}
 h1 a{color:inherit;text-decoration:none}.cnav{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:470px;margin:16px auto 0}.cnav button{min-height:56px;font-size:19px}@media(max-width:760px){.cnav{max-width:none}}
 .first nav,.first #lv,.first #org,.focus #org{display:none}.first header{padding-bottom:14px}.focus h1 a{pointer-events:none}
@@ -89,6 +89,7 @@ canvas,button{user-select:none;-webkit-user-select:none}
 <nav id="nav" aria-label="메뉴"></nav></div></header>
 <main class="in" id="view"><p>한자를 불러오는 중입니다.</p></main>
 <footer><div class="in">모의시험과 연습 문제는 배정한자로 새로 만든 문제이며 실제 기출문제가 아닙니다. 두 기관과 관계없는 개인 학습용 사이트입니다. 기록은 지금 쓰는 기기의 브라우저에만 저장됩니다.</div></footer>
+<div id="tip" role="tooltip" hidden></div>
 <script src="data.js"></script>
 <script>
 {
@@ -125,7 +126,7 @@ if ((S.v || 0) < 2) { S.v = 2; S.p.forEach(p => { p.ex = 'eo'; p.lv = 7; }); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const P = () => S.p[S.who], K = () => pack(P().ex, P().lv);
 const know = () => P().know[P().ex] ||= {}, wrong = () => P().wrong[P().ex] ||= {};
-function addWrong(q) { const w = wrong(); w[q.k] = { q: { ...q }, n: (w[q.k]?.n || 0) + 1, ok: 0 }; save(); }
+function addWrong(q, v) { const w = wrong(); w[q.k] = { a: ansText(q, v), q: { ...q }, n: (w[q.k]?.n || 0) + 1, ok: 0 }; save(); }
 
 // ---------- 그림 문제
 function pic(c) {
@@ -336,6 +337,77 @@ function qEg(q) {
   return egHTML(k, q.eg, c);
 }
 
+// ---------- 틀린 까닭 설명: 내 답, 정답, 기억할 점
+const ansText = (q, v) => q.w ? '' : typeof v === 'number' ? String(q.o[v] ?? '') : String(v || '');
+const jong = s => { const c = String(s).charCodeAt(String(s).length - 1) - 0xac00; return c >= 0 && c < 11172 ? c % 28 : 0; };
+const jo = (s, a, b) => jong(s) ? a : b;
+const ro = s => jong(s) && jong(s) !== 8 ? '으로' : '로';
+// 낱말에서 소리가 바뀐 글자를 찾아 까닭을 적는다
+function shifts(C, x) {
+  return [...x.w].map((c, i) => {
+    const s = snd(C[c]), r = x.r[i]; if (x.r.length !== x.w.length || s.includes(r)) return '';
+    const a = s[0].charCodeAt(0) - 0xac00, b = r.charCodeAt(0) - 0xac00, head = a % 588 === b % 588 && [2, 5].includes(a / 588 | 0) && [2, 11].includes(b / 588 | 0);
+    return head ? `${hj(c)}의 소리는 '${s[0]}'이지만 낱말의 첫머리에서는 '${r}'${ro(r)} 읽습니다.` : `${hj(c)}의 소리는 '${s[0]}'이지만 이 낱말에서는 '${r}'${ro(r)} 읽습니다.`;
+  }).filter(Boolean).join(' ');
+}
+function explain(q, a) {
+  const C = allChar(P().ex), id = idOf(q), x = C[id], w = words.find(y => y.w === id), t = q.t, right = q.o ? String(q.o[q.a]) : q.w || '', e = esc(a);
+  const hn = c => C[c] ? `${hj(c)}(${C[c].h[0]})` : hj(c), hs = c => C[c] ? C[c].h[0] : c, many = s => [...s].map(hn).join(' + ');
+  const rd = s => words.find(y => y.w === s)?.r || [...s].map(c => C[c] ? snd(C[c])[0] : '').join('');
+  const look = (m, r) => m === r || !C[m] || !C[r] ? '' : MIX.some(g => g.includes(m) && g.includes(r)) ? `${hn(m)}${jo(hs(m), '과', '와')} ${hn(r)}${jo(hs(r), '은', '는')} 모양이 닮아 헷갈리기 쉽습니다. 획수가 각각 ${C[m].n}획과 ${C[r].n}획이니 점과 획을 견주어 보세요.` : snd(C[m])[0] === snd(C[r])[0] ? `두 글자는 소리가 '${snd(C[r])[0]}'${ro(snd(C[r])[0]) === '로' ? '로' : '으로'} 같지만 뜻이 다릅니다.` : '';
+  let mine = a !== '' || q.w ? '' : '답을 쓰지 않았습니다.', good = '', tip = '';
+  if (t === 'char' || t === 'pic') {
+    if (a) mine = `고른 ${hn(a)}${jo(hs(a), '은', '는')} ${t === 'pic' ? '그림과 뜻이 다릅니다.' : `문제에 나온 '${x.h[0]}'${jo(x.h[0], '이', '가')} 아닙니다.`}`;
+    good = `'${x.h[0]}'${jo(x.h[0], '은', '는')} ${hj(x.c)}입니다. 모두 ${x.n}획입니다.`; tip = look(a, x.c);
+  } else if (t === 'hun') {
+    const y = Object.values(C).find(z => z.h.some(h => norm(h) === norm(a))), g = norm(a), s = g.slice(-1), m = g.slice(0, -1);
+    if (y) mine = `'${e}'${jo(a, '은', '는')} ${hj(y.c)}의 뜻과 소리입니다.`;
+    else if (a) mine = x.h.some(h => norm(h).slice(0, -1) === m) ? `'${e}'${jo(a, '은', '는')} 뜻은 맞았지만 소리가 다릅니다.` : snd(x).includes(s) ? `'${e}'${jo(a, '은', '는')} 소리는 맞았지만 뜻이 다릅니다.` : `'${e}'${jo(a, '은', '는')} 이 한자의 뜻과 소리가 아닙니다.`;
+    good = `${hj(x.c)}의 뜻은 '${x.h[0].replace(/ \S+$/, '')}', 소리는 '${snd(x)[0]}'입니다. 합쳐서 '${x.h[0]}'${jo(x.h[0], '이라고', '라고')} 답합니다.${x.h[1] ? ` '${x.h[1]}'도 맞습니다.` : ''}`;
+    if (y) tip = look(y.c, x.c);
+  } else if (t === 'snd') {
+    const ys = K().chars.filter(z => z.c !== x.c && snd(z)[0] === a).slice(0, 2);
+    if (a) mine = x.h.some(h => norm(h) === norm(a)) ? '뜻까지 함께 썼습니다. 이 문제는 소리만 답합니다.' : ys.length ? `'${e}'${ro(a)} 읽는 한자는 ${ys.map(z => hn(z.c)).join(', ')}입니다.` : `'${e}'${jo(a, '은', '는')} 이 한자의 소리가 아닙니다.`;
+    good = `${hj(x.c)}${jo(x.h[0], '은', '는')} '${x.h[0]}'입니다. 마지막 글자 '${snd(x)[0]}'${jo(snd(x)[0], '이', '가')} 소리입니다.`;
+  } else if (t === 'stroke') {
+    const d = parseInt(a) - x.n; if (a) mine = `${e}${ro(a)} 답해서 ${Math.abs(d)}획 ${d > 0 ? '많게' : '적게'} 세었습니다.`;
+    good = `${hn(x.c)}${jo(x.h[0], '은', '는')} 모두 ${x.n}획입니다.`; tip = '한 번에 이어 쓰는 선은 꺾여도 한 획입니다. 손가락으로 쓰면서 다시 세어 보세요.';
+  } else if (t === 'order') {
+    const o = orders.find(z => z.c === id); if (a) mine = `${e}에 쓰는 획이 아닙니다. 실제로는 그보다 ${parseInt(a) < o.n ? '나중에' : '먼저'} 씁니다.`;
+    good = `${hn(id)}에서 ${o.d}${jo(o.d, '은', '는')} 전체 ${x.n}획 가운데 ${o.n}번째에 씁니다.`; tip = o.n === x.n && /꿰|뚫|세로|가운데/.test(o.d) ? '가운데를 꿰뚫는 획은 대개 맨 나중에 씁니다.' : '위에서 아래로, 왼쪽에서 오른쪽으로, 가로획을 세로획보다 먼저 쓰는 것이 기본입니다.';
+  } else if (['read', 'sread'].includes(t)) {
+    const y = words.find(z => z.r === a), n = norm(a), bad = n.length === w.r.length ? [...w.w].filter((c, i) => n[i] !== w.r[i]) : [];
+    if (a) mine = y ? `'${e}'${ro(a)} 읽는 낱말은 ${hj(y.w)}(${y.m})입니다.` : bad.length ? `'${e}'에서 ${bad.map(c => `${hn(c)}의 소리가`).join(', ')} 틀렸습니다.` : n.length !== w.r.length ? `한자가 ${w.w.length}글자이므로 답도 ${w.r.length}글자여야 합니다.` : '';
+    if (a && y && bad.length && bad.length < w.r.length) mine += ` 틀린 글자는 ${bad.map(hn).join(', ')}입니다.`;
+    good = `${many(w.w)}이므로 '${w.r}'${ro(w.r)} 읽습니다. 뜻은 '${w.m}'입니다.`; tip = shifts(C, w);
+  } else if (t === 'mean') {
+    const y = words.find(z => z.m === a); if (a) mine = y ? `'${e}'${jo(a, '은', '는')} ${hj(y.w)}(${y.r})의 뜻입니다.` : `'${e}'${jo(a, '은', '는')} 이 낱말의 뜻이 아닙니다.`;
+    good = `${hj(w.w)}(${w.r})${jo(w.r, '은', '는')} ${many(w.w)}이므로 '${w.m}'입니다.`;
+  } else if (['word', 'sword', 'write'].includes(t)) {
+    const same = a && a !== w.w && [...a].sort().join('') === [...w.w].sort().join(''), bad = [...a].map((c, i) => [c, w.w[i]]).filter(([c, r]) => c !== r);
+    if (a) mine = same ? `쓰인 글자는 맞지만 순서가 바뀌었습니다. 차례대로 읽으면 '${rd(a)}'${jo(rd(a), '이', '가')} 됩니다.` : `고른 ${hj(a)}${jo(rd(a), '은', '는')} ${many(a)}이라서 '${rd(a)}'${ro(rd(a))} 읽습니다.${bad.length < a.length ? ` ${bad.map(([c, r]) => `${hj(c)} 자리에 ${hn(r)}`).join(', ')}${jo(hs(bad[0][1]), '이', '가')} 와야 합니다.` : ''}`;
+    good = `'${w.r}'${jo(w.r, '은', '는')} ${many(w.w)}${t === 'write' ? '을 차례로 씁니다.' : '입니다.'} 뜻은 '${w.m}'입니다.${t === 'write' ? ` 획수는 ${[...w.w].map(c => `${hj(c)} ${C[c].n}획`).join(', ')}입니다.` : ''}`;
+    tip = t === 'write' || same ? '' : bad.length === 1 ? look(bad[0][0], bad[0][1]) : ''; tip ||= shifts(C, w);
+  } else if (t === 'ant' || t === 'syn') {
+    const c = [...id].find(z => z !== right) || id[0], k = t === 'ant' ? '반대되거나 짝이 되는' : '같거나 비슷한';
+    if (a) mine = `고른 ${hn(a)}${jo(hs(a), '은', '는')} ${hn(c)}${jo(hs(c), '과', '와')} 뜻이 ${k} 글자가 아닙니다.`;
+    good = `${hn(c)}${jo(hs(c), '과', '와')} 뜻이 ${k} 글자는 ${hn(right)}입니다.`;
+    const y = words.find(z => z.w === c + right || z.w === right + c); tip = y ? `두 글자를 붙인 낱말 ${hj(y.w)}(${y.r})${ro(y.r)} 함께 외우면 쉽습니다.` : look(a, right);
+  } else if (t === 'homo') {
+    if (a) mine = `고른 ${hn(a)}의 소리는 '${snd(C[a])[0]}'${jo(snd(C[a])[0], '이라서', '라서')} 다릅니다.`;
+    good = `${hn(id)}${jo(hs(id), '과', '와')} ${hn(right)}${jo(hs(right), '은', '는')} 소리가 모두 '${snd(x)[0]}'입니다.`;
+  } else if (t === 'idiom') {
+    const y = idioms.find(z => z.w === id), i = [...id].indexOf(right);
+    if (a) mine = `고른 ${hn(a)}${jo(hs(a), '을', '를')} 넣으면 사자성어가 되지 않습니다.`;
+    good = `${hj(id)}(${y.r})의 ${i + 1}번째 글자는 ${hn(right)}입니다. ${many(id)}. 뜻은 '${y.m}'입니다.`; tip = look(a, right);
+  } else if (t === 'calc') {
+    const N = '一二三四五六七八九十'; if (a) mine = `고른 ${hj(a)}${jo(hs(a), '은', '는')} ${N.indexOf(a) + 1}입니다.`; good = `${q.why.split(',')[0]}이므로 ${hj(right)}입니다.`;
+  }
+  const nth = s => s.replace(/(\d+)번째/g, (m, n) => ([, '첫', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][n] || n) + ' 번째'); mine = nth(mine); good = nth(good);
+  tip ||= TIP[t];
+  return `<dl class="whys">${mine ? `<dt>내 답</dt><dd>${mine}</dd>` : ''}<dt>정답</dt><dd>${good}</dd>${tip ? `<dt>기억하기</dt><dd>${tip}</dd>` : ''}</dl>`;
+}
+
 // ---------- 풀던 연습 저장
 let ask = null;
 const saved = () => P().dr ||= {};
@@ -405,21 +477,21 @@ function runDrill() {
     if (d.unit) { const b = unitBest(); b[d.unit] = Math.max(b[d.unit] || 0, pt); save(); const us = units(k), at = us.findIndex(x => x.id === d.unit), nu = us[at + 1]; nx = pt >= 80 ? nu ? `<button class="go" data-nextunit="${nu.id}">${gname(nu.g)} ${nu.n}단계로 가기</button>` : '' : '<button class="go" data-start="unit">이 단계 다시 하기</button>'; } view.innerHTML = `<div class="q"><h2>${n}문제 중 ${r}문제를 맞혔어요</h2><div class="score">${Math.round(r / n * 100)}점</div><p>${d.unit ? pt >= 80 ? '이 단계를 마쳤습니다. ' : '80점 이상이면 이 단계를 마칩니다. ' : ''}${r === n ? '모두 맞혔습니다.' : '틀린 문제는 오답 연습에서 다시 풀 수 있습니다.'}</p><div class="row">${nx}<button data-quit>다른 연습 고르기</button><a href="#home">처음으로</a>${r < n && d.src !== 'wrong' ? '<a href="#wrong">오답 연습하기</a>' : ''}</div></div>`; return; }
   const sh = d.shown;
   view.innerHTML = `<div class="q"><div class="row sp"><b>${d.i + 1} / ${d.q.length}</b><span>맞힌 문제 ${d.ok}</span><button data-quit>저장하고 나가기</button></div>${stemHTML(q, d.v, sh)}${sh ? '' : ear(askSay(q), '문제 듣기')}
-  ${sh ? `<div class="fb" aria-live="polite">${q.w && d.right === undefined ? '<b>정답과 견주어 보세요</b>' : d.right ? '<b>맞았습니다</b>' : '<b class="x">틀렸습니다</b>'}<br>${q.why}<div class="row" style="margin-top:10px">${ear(whySay(q), '정답 듣기')}${sndSw()}</div></div>${qEg(q)}${noVoice}` : ''}
+  ${sh ? `<div class="fb" aria-live="polite">${q.w && d.right === undefined ? '<b>정답과 견주어 보세요</b>' : d.right ? '<b>맞았습니다</b>' : '<b class="x">틀렸습니다</b>'}${d.right === false ? explain(q, ansText(q, d.v)) : `<br>${q.why}`}<div class="row" style="margin-top:10px">${ear(whySay(q), '정답 듣기')}${sndSw()}</div></div>${qEg(q)}${noVoice}` : ''}
   <div class="dock">${sh ? q.w && d.right === undefined ? '<button class="go" data-self="1">맞게 썼어요</button><button data-self="0">틀렸어요</button>' : `<button class="go" data-next>${d.i < d.q.length - 1 ? '다음 문제 ▶' : '결과 보기 ▶'}</button>` : q.w ? '<button class="go" data-show>정답 보기</button>' : typed(q) ? '<button class="go" data-check>확인</button>' : ''}</div></div>`;
   pad(sh ? d.ink : null); if (!sh) $('#typed')?.focus({ preventScroll: true }); else { $('.eg')?.scrollIntoView({ block: 'nearest' }); $('.fb')?.scrollIntoView({ block: 'nearest' }); $('[data-next]')?.focus({ preventScroll: true }); }
 }
 function settle(ok) {
   const d = drill, q = d.q[d.i]; d.shown = true; d.right = ok; if (ok) d.ok++; count(q, ok);
   const w = wrong();
-  if (d.src === 'wrong') { const e = w[q.k]; if (e) { if (ok) { if (++e.ok >= 2) delete w[q.k]; } else { e.ok = 0; e.n++; } } save(); } else if (!ok) addWrong(q);
-  head(); runDrill(); keep(); save(); if (P().snd !== false) say(whySay(q));
+  if (d.src === 'wrong') { const e = w[q.k]; if (e) { if (ok) { if (++e.ok >= 2) delete w[q.k]; } else { e.ok = 0; e.n++; e.a = ansText(q, d.v); } } save(); } else if (!ok) addWrong(q, d.v);
+  head(); runDrill(); keep(); save(); if (P().snd !== false) say((ok ? '' : '정신 차려! ') + whySay(q));
 }
 function vWrong() {
   const k = K(), w = Object.values(wrong()).sort((a, b) => b.n - a.n);
   if (ask && saved()[ask]) return vAsk();
   if (drill?.src === 'wrong' && drill.key === k.ex + k.lv + S.who) return runDrill();
-  view.innerHTML = `<h2>${esc(P().name)}의 ${EXAMS[k.ex].name} 오답 ${w.length}개</h2>${savedList(mine().filter(([, d]) => d.src === 'wrong'))}${w.length ? `<p>다시 풀어 두 번 맞히면 목록에서 사라집니다.</p><p><button class="go" data-start="wrong">오답 다시 풀기${w.length > 20 ? ' (20문제)' : ''}</button></p><div>${w.map(e => `<div class="rev"><span>${e.q.why}</span><span class="mute">${NAMES[e.q.t]}, ${e.n}번 틀림${e.ok ? ', 한 번 더 맞히면 졸업' : ''}</span></div>`).join('')}</div>` : `<p>아직 틀린 문제가 없습니다. 연습이나 모의시험을 풀면 틀린 문제가 여기에 모입니다.</p><p><a href="#drill">유형별 연습하러 가기</a></p>`}`;
+  view.innerHTML = `<h2>${esc(P().name)}의 ${EXAMS[k.ex].name} 오답 ${w.length}개</h2>${savedList(mine().filter(([, d]) => d.src === 'wrong'))}${w.length ? `<p>다시 풀어 두 번 맞히면 목록에서 사라집니다.</p><p><button class="go" data-start="wrong">오답 다시 풀기${w.length > 20 ? ' (20문제)' : ''}</button></p><div>${w.map(e => `<div class="rev"><span>${e.q.why}</span><span class="mute">${NAMES[e.q.t]}, ${e.n}번 틀림${e.ok ? ', 한 번 더 맞히면 졸업' : ''}</span><details><summary>왜 틀렸는지 보기</summary>${explain(e.q, e.a)}</details></div>`).join('')}</div>` : `<p>아직 틀린 문제가 없습니다. 연습이나 모의시험을 풀면 틀린 문제가 여기에 모입니다.</p><p><a href="#drill">유형별 연습하러 가기</a></p>`}`;
 }
 
 // ---------- 모의시험
@@ -433,6 +505,30 @@ function vMock() {
 }
 const bars = k => { const m = Math.max(...k.info.show.map(x => x[1])); return k.info.show.map(([n, c]) => `<div class="type"><span>${n}</span><div class="bar"><i style="width:${c / m * 100}%"></i></div><b>${c}</b></div>`).join(''); };
 const answered = v => v !== null && v !== undefined && v !== '';
+// ---------- 앱으로 설치하기: 깃허브 사이트에서만 설치할 수 있다
+const SITE = 'https://jjinkoo.github.io/hanja-practice/';
+const canApp = (() => { try { return window.top === window && 'serviceWorker' in navigator && (SITE.startsWith(location.origin) || location.hostname === 'localhost'); } catch (e) { return false; } })();
+const isApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let askInstall = null, appHelp = false, appDone = false;
+if (canApp) {
+  document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="한자 연습장"><meta name="theme-color" content="#2238a6">');
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); askInstall = e; });
+  addEventListener('appinstalled', () => { askInstall = null; appDone = true; if (tab() === 'first') draw(); });
+}
+function appSteps() {
+  const a = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(a) || (/Mac/.test(a) && navigator.maxTouchPoints > 1);
+  if (/KAKAOTALK|NAVER|Instagram|FBAN|FBAV/i.test(a)) return ['지금 열린 화면에서는 설치할 수 없습니다.', `메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 ${ios ? 'Safari' : 'Chrome'}로 여세요.`, '그 화면에서 이 버튼을 다시 누르세요.'];
+  if (ios) return ['Safari에서 이 화면을 엽니다.', '<b>공유</b> 버튼(네모에서 화살표가 위로 나온 모양)을 누릅니다.', '<b>홈 화면에 추가</b>를 누르고 <b>추가</b>를 누릅니다.'];
+  if (/Android/.test(a)) return ['Chrome에서 이 화면을 엽니다.', '오른쪽 위 <b>점 세 개</b> 메뉴를 누릅니다.', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누릅니다.'];
+  return ['Chrome이나 Edge에서 이 화면을 엽니다.', '주소창 오른쪽 끝의 <b>설치</b> 아이콘을 누릅니다.', '<b>설치</b>를 누르면 바탕 화면이나 시작 메뉴에 아이콘이 생깁니다.'];
+}
+const appBox = () => isApp ? '' : `<section class="app"><div><h3>앱으로 설치하기</h3><p>${appDone ? '설치했습니다. 이제 아이콘을 눌러 여세요.' : '아이콘을 눌러 바로 열고, 인터넷이 없어도 공부할 수 있습니다.'}</p></div>${appDone ? '' : canApp ? '<button class="go" data-install>앱 설치</button>' : `<a class="btn go" href="${SITE}" target="_blank" rel="noopener">설치 화면 열기</a>`}${appHelp && !appDone ? `<ol class="guide">${appSteps().map(s => `<li>${s}</li>`).join('')}</ol>` : ''}</section>`;
+async function install() {
+  if (!askInstall) { appHelp = true; draw(); return; }
+  const e = askInstall; askInstall = null; e.prompt(); const r = await e.userChoice; if (r.outcome !== 'accepted') { appHelp = true; draw(); }
+}
+
 // ---------- 첫 화면: 아빠의 응원과 시험 기관 고르기
 const CHEER = [['우리 딸, 화이팅!', '하루에 열 글자씩이면 충분해. 늘 응원할게.'], ['엄마도 화이팅!', '함께 공부하는 모습이 최고야. 늘 응원할게.']];
 const ORG = { eo: '독음과 훈음을 직접 써서 답하는 시험', dh: '보기에서 답을 고르는 객관식 시험' };
@@ -440,7 +536,7 @@ function vFirst() {
   const p = P(), [a, b] = CHEER[S.who] || CHEER[0];
   view.innerHTML = `<section class="cheer"><div class="gold" aria-hidden="true"><span>화</span><span>이</span><span>팅</span></div><div><h2>${a}</h2><p>${b}</p><p class="from">아빠가</p></div></section>
   <h2 class="ask1">어느 시험을 공부할까요?</h2><div class="orgs">${['eo', 'dh'].map(e => `<button data-enter="${e}"><b>${EXAMS[e].name}</b><span>${ORG[e]}</span>${[7, 6].map(l => { const k = pack(e, l); return `<span class="lvl"><strong>${l}급</strong> 한자 ${k.chars.length}자, 합격 ${total(k)}문항 중 ${k.info.cut}개</span>`; }).join('')}<em>${Object.keys(p.unit?.[e] || {}).length ? '이어서 공부하기' : '공부 시작하기'} ▶</em></button>`).join('')}</div>
-  <p class="mute" style="margin-top:22px">공부하는 사람은 맨 위에서 고릅니다. 기관은 나중에도 바꿀 수 있습니다. <a href="#info">두 시험의 차이와 일정</a></p>`;
+  <p class="mute" style="margin-top:22px">공부하는 사람은 맨 위에서 고릅니다. 기관은 나중에도 바꿀 수 있습니다. <a href="#info">두 시험의 차이와 일정</a></p>${appBox()}`;
 }
 
 // ---------- 기출: 공식 기출문제 답안지와 유형별 푸는 방향
@@ -533,7 +629,7 @@ function submit() {
   const p = P(), r = p.run; confirmEnd = false;
   const t = new Date(), d = `${t.getMonth() + 1}월 ${t.getDate()}일`;
   result = { who: S.who, ex: r.ex, lv: r.lv, d, cut: pack(r.ex, r.lv).info.cut, rows: r.q.map((q, i) => ({ q, v: r.v[i], ok: q.w ? (answered(r.v[i]) ? null : false) : isRight(q, r.v[i]) })) };
-  p.run = null; result.rows.forEach(x => { if (x.ok === false) addWrong(x.q); }); finish(); draw(); scrollTo(0, 0);
+  p.run = null; result.rows.forEach(x => { if (x.ok === false) addWrong(x.q, x.v); }); finish(); draw(); scrollTo(0, 0);
 }
 function finish() { const r = result; if (r.saved || r.rows.some(x => x.ok === null)) { save(); return; } r.saved = true; r.rows.forEach(x => count(x.q, x.ok)); S.p[r.who].hist.push({ ex: r.ex, lv: r.lv, d: r.d, s: r.rows.filter(x => x.ok).length, n: r.rows.length, cut: r.cut }); save(); }
 function vResult() {
@@ -542,7 +638,7 @@ function vResult() {
   const said = x => !answered(x.v) ? '안 씀' : typeof x.v === 'number' ? (x.q.hjo ? hj(x.q.o[x.v]) : x.q.o[x.v]) : esc(x.v);
   const wr = r.rows.map((x, i) => [x, i]);
   view.innerHTML = `${wait ? `<section><h2>쓴 한자를 채점해 주세요</h2><p>남은 쓰기 문제 ${wait}개를 정답과 견주어 보면 점수가 나옵니다.</p>${wr.filter(([x]) => x.ok === null).map(([x, i]) => `<div class="rev"><b>${i + 1}번</b><img src="${x.v}" alt="내가 쓴 글씨"><span>${x.q.why}</span><button data-grade="${i},1">맞음</button><button data-grade="${i},0">틀림</button></div>`).join('')}</section>` : `<section class="two"><div><h2>${s >= r.cut ? '합격 점수입니다' : `합격까지 ${r.cut - s}문항 남았습니다`}</h2><div class="score">${s}<span style="font-size:.4em">/${n}</span></div><p>${EXAMS[r.ex].name} ${r.lv}급 합격 기준은 ${r.cut}문항입니다.</p><div class="row"><button class="go" data-again>새 시험 보기</button>${s < n ? '<a href="#wrong">오답 연습하기</a>' : ''}</div></div><div><h3>유형별로 맞힌 문제</h3>${Object.entries(by).map(([t, b]) => `<div class="type"><span>${NAMES[t]}</span><div class="bar"><i style="width:${b[0] / b[1] * 100}%"></i></div><b>${b[0]}/${b[1]}</b></div>`).join('')}</div></section>`}
-  <section><h3>틀린 문제</h3>${wr.filter(([x]) => x.ok === false).map(([x, i]) => `<div class="rev"><b>${i + 1}번</b><span>${x.q.why}</span><span class="x">내 답: ${x.q.w ? answered(x.v) ? '쓰기 틀림' : '안 씀' : said(x)}</span></div>`).join('') || '<p>틀린 문제가 없습니다.</p>'}</section>`;
+  <section><h3>틀린 문제</h3>${wr.filter(([x]) => x.ok === false).map(([x, i]) => `<div class="rev"><b>${i + 1}번</b><span>${x.q.why}</span><span class="x">내 답: ${x.q.w ? answered(x.v) ? '쓰기 틀림' : '안 씀' : said(x)}</span>${explain(x.q, ansText(x.q, x.v))}</div>`).join('') || '<p>틀린 문제가 없습니다.</p>'}</section>`;
 }
 
 // ---------- 시험 안내
@@ -555,6 +651,68 @@ function vInfo() {
   <section><h3>공부하는 사람 이름 바꾸기</h3><div class="row">${S.p.map((p, i) => `<input type="text" id="name${i}" data-name="${i}" maxlength="8" style="width:170px" aria-label="${i + 1}번째 이름" value="${esc(p.name)}">`).join('')}</div></section>
   <section><h3>자료 출처</h3><p class="mute">대한검정회: 공식 홈페이지의 급수별 신출한자 훈음표, 시험 안내, 제113회(2026.11.28) 6·7·8급 문제의 구성. 한국어문회: 어문회 배정한자표를 옮긴 공개 데이터(rycont/hanja-grade)와 위키백과의 출제 문항표. 낱말, 사자성어, 예문은 급수 한자 안에서 따로 골랐습니다. 2027년 1월 1일에 확인했으며 일정은 바뀔 수 있습니다.</p></section>`;
 }
+
+// ---------- 어려운 말 설명: 마우스를 올리거나 누르면 보인다
+const strokePic = (gray, red) => `<svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true"><path d="${gray}" stroke="#b9c0dc"/><path d="${red}" stroke="#d92c2c"/></svg>`;
+const TERMS = {
+  '파임': ['오른쪽 아래로 비스듬히 내려 긋는 획입니다. 끝을 살짝 눌러 넓게 뺍니다.', strokePic('M52 12Q46 54 12 86', 'M50 36Q62 68 90 86')],
+  '삐침': ['왼쪽 아래로 비스듬히 내려 긋는 획입니다. 끝을 가볍게 뺍니다.', strokePic('M50 36Q62 68 90 86', 'M52 12Q46 54 12 86')],
+  '갈고리': ['획의 끝을 갈고리처럼 살짝 꺾어 올린 부분입니다. 이어서 쓰므로 따로 세지 않고 한 획입니다.', strokePic('M26 40Q24 58 12 70M72 40Q78 56 88 68', 'M50 10V84Q50 90 36 78')],
+  '가로획': ['왼쪽에서 오른쪽으로 긋는 획입니다.', strokePic('M50 10V90', 'M10 46H90')],
+  '세로획': ['위에서 아래로 내려 긋는 획입니다.', strokePic('M10 46H90', 'M50 10V90')],
+  '꿰뚫는': ['다른 획의 한가운데를 뚫고 지나간다는 뜻입니다. 이런 획은 대개 맨 나중에 씁니다.', strokePic('M18 32H82V64H18Z', 'M50 8V92')],
+  '필순': ['한자를 쓰는 획의 순서입니다. 무엇을 첫 번째, 두 번째로 쓰는지 정해져 있습니다.'],
+  '총획수': ['한자 한 글자를 쓸 때 긋는 획을 모두 더한 수입니다. 예를 들어 大는 3획입니다.'],
+  '총획': ['한자 한 글자를 쓸 때 긋는 획을 모두 더한 수입니다. 예를 들어 大는 3획입니다.'],
+  '획수': ['한자를 쓸 때 긋는 획의 수입니다. 붓을 대서 뗄 때까지가 한 획입니다.'],
+  '훈음': ['훈은 한자의 뜻, 음은 한자의 소리입니다. 天의 훈음은 \'하늘 천\'이고, 훈은 \'하늘\', 음은 \'천\'입니다.'],
+  '훈과 음': ['훈은 한자의 뜻, 음은 한자의 소리입니다. 天은 훈이 \'하늘\', 음이 \'천\'입니다.'],
+  '독음': ['한자로 쓴 낱말을 한글로 읽은 소리입니다. 父母의 독음은 \'부모\'입니다.'],
+  '한자어': ['한자로 이루어진 낱말입니다. 父母(부모), 學校(학교) 같은 말입니다.'],
+  '사자성어': ['한자 네 글자로 된 말입니다. 父母兄弟(부모형제)처럼 네 글자가 모여 한 가지 뜻을 나타냅니다.'],
+  '반의어': ['뜻이 서로 반대되는 말입니다. 大(큰 대)와 小(작을 소)가 그렇습니다.'],
+  '유의어': ['뜻이 서로 비슷한 말입니다. 海(바다 해)와 洋(큰바다 양)이 그렇습니다.'],
+  '동음이의어': ['소리는 같고 뜻이 다른 말입니다. 東(동녘 동)과 同(한가지 동)이 그렇습니다.'],
+  '배정한자': ['그 급수 시험에 나오기로 정해진 한자입니다. 이 한자들만 외우면 됩니다.'],
+  '객관식': ['보기 가운데에서 답을 고르는 시험입니다.'],
+  '수시시험': ['정기시험 말고 따로 날짜를 잡아 치르는 시험입니다.'],
+  '정기시험': ['해마다 정해진 때에 치르는 시험입니다.'],
+  '오답': ['틀린 답, 또는 틀린 문제입니다.']
+};
+const termRe = new RegExp(Object.keys(TERMS).sort((a, b) => b.length - a.length).join('|'), 'g');
+function gloss() {
+  const walk = document.createTreeWalker(view, NodeFilter.SHOW_TEXT), list = [];
+  for (let n; (n = walk.nextNode());) { const e = n.parentElement; if (!e.closest('.term, .hj, a, summary, input, svg, .opts') && (!e.closest('button') || e.closest('[data-dt], [data-part]'))) list.push(n); }
+  const seen = new Map();
+  for (const n of list) {
+    const s = n.data, box = n.parentElement.closest('li, p, dd, h2, h3, .ask, .fb, .rev, button, section') || view, had = seen.get(box) || seen.set(box, new Set()).get(box), f = document.createDocumentFragment(); let at = 0;
+    for (const m of s.matchAll(termRe)) {
+      if (had.has(m[0])) continue; had.add(m[0]);
+      const e = document.createElement('span'); e.className = 'term'; e.dataset.term = m[0]; e.textContent = m[0];
+      if (!n.parentElement.closest('button')) { e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-label', m[0] + ', 뜻 보기'); }
+      f.append(s.slice(at, m.index), e); at = m.index + m[0].length;
+    }
+    if (at) { f.append(s.slice(at)); n.replaceWith(f); }
+  }
+}
+let tipOn = null;
+function showTip(e) {
+  const b = $('#tip'), [s, pic] = TERMS[e.dataset.term]; if (tipOn === e) return; hideTip(); tipOn = e;
+  b.innerHTML = `${pic || ''}<div><b>${e.dataset.term}</b><p>${s.replace(/[\u4e00-\u9fff]+/g, c => hj(c))}</p></div>`; b.hidden = false;
+  const r = e.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight;
+  b.style.left = Math.max(10, Math.min(document.documentElement.clientWidth - w - 10, r.left + r.width / 2 - w / 2)) + 'px';
+  b.style.top = (r.top - h - 10 > 8 ? r.top - h - 10 : r.bottom + 10) + 'px';
+  e.setAttribute('aria-describedby', 'tip');
+}
+function hideTip() { if (!tipOn) return; tipOn.removeAttribute('aria-describedby'); tipOn = null; $('#tip').hidden = true; }
+const termAt = e => e.target.closest?.('.term');
+document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const x = termAt(e); if (x) showTip(x); else if (tipOn && tipOn !== document.activeElement) hideTip(); });
+document.addEventListener('focusin', e => { const x = termAt(e); if (x) showTip(x); else hideTip(); });
+document.addEventListener('click', e => { const x = termAt(e); if (x && !x.closest('button')) showTip(x); else hideTip(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); else if (termAt(e) && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showTip(termAt(e)); } });
+addEventListener('scroll', () => { if (tipOn && tipOn.getBoundingClientRect().top < 0) hideTip(); else if (tipOn) { const x = tipOn; tipOn = null; showTip(x); } }, { passive: true });
+const glossWatch = new MutationObserver(() => { if (tipOn && !tipOn.isConnected) { tipOn = null; $('#tip').hidden = true; } glossWatch.disconnect(); gloss(); glossWatch.observe(view, { childList: true, subtree: true }); });
+glossWatch.observe(view, { childList: true, subtree: true });
 
 // ---------- 동작
 function start(src, o = {}) {
@@ -593,6 +751,7 @@ document.addEventListener('click', e => {
   if ('start' in d) return start(d.start);
   if ('weak' in d) { dtype = d.weak; dnum = 10; return start('drill'); }
   if ('ptype' in d || 'taste' in d) { if (d.ptype) { dtype = d.ptype; dnum = 10; } start(d.ptype ? 'drill' : 'taste', { from: 'past' }); return; }
+  if ('install' in d) return install();
   if ('say' in d) return say(d.say);
   if ('cont' in d) return reopen(d.cont); if ('anew' in d) return reopen(d.anew, true);
   if ('fresh' in d) { const x = saved()[ask]; if (x.unit) { pickUnit(K()); jfU.id = x.unit; } if (x.type) { dtype = x.type; if ([10, 20, 30].includes(x.q.length)) dnum = x.q.length; } return start(x.src, { fresh: true, from: x.from }); }
@@ -629,7 +788,7 @@ addEventListener('pagehide', () => { const r = P().run; if (r && !r.paused) { r.
 setInterval(() => { const r = P().run; if (!r || r.paused || tab() !== 'mock') return; r.rem = rest(r); if (++ticks % 10 === 0) save(); if (Date.now() >= r.end) return submit(); const t = $('#time'); if (t) { t.textContent = left(r); t.className = r.end - Date.now() < 300000 ? 'x' : ''; } }, 500);
 // 다시 열면 풀던 시험은 멈춘 상태로 시작한다
 S.p.forEach(p => { const r = p.run; if (r) { if (r.rem === undefined) r.rem = Math.max(rest(r), 300000); r.paused = true; } });
-window.hanjaTest = { pack, makeList, words, idioms, EXAMS, pool, build, NAMES, snd, units, unitQuiz };
+window.hanjaTest = { explain, shifts, allChar, pack, makeList, words, idioms, EXAMS, pool, build, NAMES, snd, units, unitQuiz };
 draw();
 }
 </script></body></html>

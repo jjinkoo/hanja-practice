@@ -1,0 +1,17 @@
+{
+  "name": "한자 급수 연습장",
+  "short_name": "한자 연습장",
+  "description": "한국어문회와 대한검정회 한자시험 연습",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2238a6",
+  "theme_color": "#2238a6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
